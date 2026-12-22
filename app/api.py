@@ -1,8 +1,8 @@
 """REST endpoints. All rules stay in service.py and accounts.py."""
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel
-from . import accounts, service as svc
-
+# from . import accounts, service as svc
+from . import accounts, agent, service as svc
 router = APIRouter(prefix="/api")
 
 def me(authorization: str = Header("")) -> int:
@@ -78,3 +78,12 @@ def track(oid: int, uid: int = Depends(me)):
 @router.post("/orders/{oid}/cancel")
 def cancel(oid: int, uid: int = Depends(me)):
     return svc.cancel(uid, oid)
+
+
+
+class Message(BaseModel):
+    text: str
+
+@router.post("/chat")
+async def chat(b: Message, authorization: str = Header(""), uid: int = Depends(me)):
+    return await agent.chat(authorization.removeprefix("Bearer "), uid, b.text[:1000])
