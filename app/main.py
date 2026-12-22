@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from . import service as svc
 from .api import router
@@ -33,6 +34,10 @@ def eval_token(p: Profile):
 @app.api_route("/health", methods=["GET", "HEAD"])
 def health():
     return {"ok": True}
+
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 app.include_router(router)
 

@@ -1,8 +1,10 @@
 """REST endpoints. All rules stay in service.py and accounts.py."""
+import asyncio, json, logging
 from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-# from . import accounts, service as svc
 from . import accounts, agent, service as svc
+
 router = APIRouter(prefix="/api")
 
 def me(authorization: str = Header("")) -> int:
@@ -79,11 +81,46 @@ def track(oid: int, uid: int = Depends(me)):
 def cancel(oid: int, uid: int = Depends(me)):
     return svc.cancel(uid, oid)
 
-
-
 class Message(BaseModel):
     text: str
 
 @router.post("/chat")
 async def chat(b: Message, authorization: str = Header(""), uid: int = Depends(me)):
     return await agent.chat(authorization.removeprefix("Bearer "), uid, b.text[:1000])
+
+def sse(events):
+    async def lines():
+        async for e in events:
+            yield f"data: {json.dumps(e)}\n\n"
+    return StreamingResponse(lines(), media_type="text/event-stream")
+
+@router.post("/chat/stream")
+async def chat_stream(b: Message, authorization: str = Header(""), uid: int = Depends(me)):
+    queue = asyncio.Queue()
+    async def run():
+        try:
+            done = await agent.chat(authorization.removeprefix("Bearer "), uid, b.text[:1000], queue.put_nowait)
+        except Exception:
+            logging.exception("chat failed")
+            done = {"reply": "Genie is busy right now. Please try again in a minute."}
+        queue.put_nowait({"done": done})
+    async def events():
+        task = asyncio.create_task(run())
+        while True:
+            e = await queue.get()
+            yield e
+            if "done" in e: break
+    return sse(events())
+
+@router.get("/orders/{oid}/events")
+async def order_events(oid: int, uid: int = Depends(me)):
+    svc.track(uid, oid)  # fail early if it is not this user's order
+    async def events():
+        last = None
+        while last not in ("DELIVERED", "CANCELLED"):
+            o = svc.track(uid, oid)
+            if o["status"] != last:
+                last = o["status"]
+                yield o
+            await asyncio.sleep(3)
+    return sse(events())

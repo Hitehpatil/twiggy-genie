@@ -30,6 +30,12 @@ def learn_allergens(uid, text):
         if merged != u.allergens:
             u.allergens, u.cart = merged, {}
 
+class Trace(list):
+    def __init__(self, emit): super().__init__(); self.emit = emit
+    def append(self, item):
+        super().append(item)
+        if self.emit: self.emit(item)
+
 async def llm(messages, tools):
     url = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
     body = {"model": os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"), "messages": messages, "tools": tools}
@@ -55,12 +61,12 @@ def confirm_text(p):
     ask = "Reply yes to place the order." if p["confirmation_id"] else "That is above Rs 2000. Are you sure? Reply yes."
     return f"{lines}\nTotal: Rs {p['total']}.{note}\n{ask}"
 
-async def chat(token, uid, text):
+async def chat(token, uid, text, emit=None):
     state = chats.setdefault(uid, {"turns": [], "pending": None})
     pending, state["pending"] = state["pending"], None  # any new message cancels it
     learn_allergens(uid, text)
     url = os.getenv("MCP_URL") or f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp"
-    trace, turn = [], [{"role": "user", "content": text}]
+    trace, turn = Trace(emit), [{"role": "user", "content": text}]
     reply = "Sorry, I could not finish that. Please try rephrasing."
     async with streamablehttp_client(url, headers={"Authorization": f"Bearer {token}"}) as (read, write, _):
         async with ClientSession(read, write) as session:

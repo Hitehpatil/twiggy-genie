@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twiggy Genie</title>
+    <style>
+        :root {
+            --bg: #0e1116;
+            --card: #171c24;
+            --line: #2a313c;
+            --text: #eef2f6;
+            --mute: #8b96a5;
+            --hot: #b6f36a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 80% 0, #1d2b1f, var(--bg) 45%);
+            color: var(--text);
+            font: 15px system-ui, sans-serif;
+            min-height: 100vh
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 16px;
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr 300px
+        }
+
+        h1 {
+            grid-column: 1/-1;
+            margin: 0;
+            font-size: 22px
+        }
+
+        h1 b {
+            color: var(--hot)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px
+        }
+
+        input,
+        select,
+        button {
+            font: inherit;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button.go {
+            background: var(--hot);
+            color: #10140c;
+            font-weight: 700;
+            border: 0
+        }
+
+        #auth {
+            grid-column: 1/-1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        #log {
+            height: 60vh;
+            overflow: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: 14px;
+            max-width: 85%;
+            white-space: pre-wrap;
+            background: var(--bg)
+        }
+
+        .me {
+            align-self: flex-end;
+            background: var(--hot);
+            color: #10140c
+        }
+
+        .tool {
+            font: 12px monospace;
+            color: var(--hot);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 4px 10px;
+            align-self: flex-start
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap
+        }
+
+        #text {
+            flex: 1;
+            min-width: 120px
+        }
+
+        .mute {
+            color: var(--mute)
+        }
+
+        .step {
+            padding: 4px 0;
+            color: var(--mute)
+        }
+
+        .step.on {
+            color: var(--hot);
+            font-weight: 700
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @media(max-width:720px) {
+            main {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Twiggy <b>Genie</b></h1>
+        <section id="auth" class="card">
+            <input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)">
+            <input id="address" placeholder="Address">
+            <select id="diet">
+                <option>veg</option>
+                <option>jain</option>
+                <option>eggetarian</option>
+                <option>nonveg</option>
+            </select>
+            <input id="allergens" placeholder="Allergies: peanut, dairy">
+            <select id="city">
+                <option>Pune</option>
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Bengaluru</option>
+                <option>Hyderabad</option>
+                <option>Chennai</option>
+            </select>
+            <input id="budget" type="number" value="500" aria-label="Budget">
+            <button class="go" data-go="signup">Sign up</button><button data-go="login">Log in</button><button
+                data-go="eval/token">Try as guest</button>
+            <span id="error" role="alert"></span>
+        </section>
+        <section id="chat" class="card" hidden>
+            <div id="log" aria-live="polite"></div>
+            <div class="row" id="chips"><button>Something spicy under 300</button><button>Kuch teekha khila
+                    do</button><button>Checkout</button></div>
+            <div class="row">
+                <input id="text" placeholder="What are you craving?"><button id="mic" aria-label="Speak">🎤</button>
+                <button id="send" class="go">Send</button>
+                <label class="mute"><input id="speak" type="checkbox"> read aloud</label>
+            </div>
+        </section>
+        <aside id="side" hidden>
+            <div class="card"><b>🛡️ Safety shield</b>
+                <div id="shield" class="mute"></div>
+            </div><br>
+            <div class="card"><b>🛒 Cart</b>
+                <div id="cart" class="mute">Empty</div>
+            </div><br>
+            <div class="card" id="track" hidden><b>🛵 Live order</b>
+                <div id="steps"></div>
+            </div>
+        </aside>
+    </main>
+    <script>
+        const $ = id => document.getElementById(id);
+        let token = "", busy = false;
+
+        function add(cls, text) {
+            const d = document.createElement("div");
+            d.className = cls; d.textContent = text;
+            $("log").append(d); $("log").scrollTop = 1e9;
+            return d;
+        }
+
+        const api = (path, body) => fetch("/api/" + path, {
+            method: body ? "POST" : "GET",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+            body: body && JSON.stringify(body)
+        });
+
+        async function readEvents(res, onEvent) {
+            if (!res.ok) throw new Error("Request failed: " + res.status);
+            const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+            let buffer = "";
+            for (; ;) {
+                const { value, done } = await reader.read();
+                if (done) return;
+                buffer += value;
+                const parts = buffer.split("\n\n");
+                buffer = parts.pop();
+                parts.forEach(p => onEvent(JSON.parse(p.slice(6))));
+            }
+        }
+
+        async function enter(path) {
+            const body = {
+                email: $("email").value, password: $("password").value, address: $("address").value,
+                diet: $("diet").value, city: $("city").value, budget: +$("budget").value,
+                allergens: $("allergens").value.split(",").map(s => s.trim()).filter(Boolean)
+            };
+            const res = await api(path, body), data = await res.json();
+            if (!res.ok) { $("error").textContent = typeof data.detail === "string" ? data.detail : "Check the form"; return; }
+            token = data.token;
+            $("auth").hidden = true; $("chat").hidden = $("side").hidden = false;
+            shield();
+            add("msg", "Hi! Tell me what you feel like eating. I only order after you say yes.");
+        }
+
+        async function shield() {
+            const p = await (await api("profile")).json();
+            $("shield").textContent = `${p.diet} · avoiding ${p.allergens.join(", ") || "nothing"} · budget Rs ${p.budget}`;
+        }
+
+        function showCart(cart) {
+            const lines = (cart.items || []).map(i => `${i.qty} × ${i.name}  Rs ${i.line_total}`);
+            $("cart").style.whiteSpace = "pre-wrap";
+            $("cart").textContent = lines.length ? lines.join("\n") + "\nTotal Rs " + cart.total : "Empty";
+        }
+
+        async function track(id) {
+            const states = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
+            $("track").hidden = false;
+            await readEvents(await api(`orders/${id}/events`), o => {
+                $("steps").replaceChildren(...states.map(s => {
+                    const d = document.createElement("div");
+                    d.className = "step" + (s === o.status ? " on" : "");
+                    d.textContent = s.replaceAll("_", " ");
+                    return d;
+                }));
+            });
+        }
+
+        async function send(text) {
+            if (!text.trim() || busy) return;
+            busy = true; $("text").value = ""; add("msg me", text);
+            const wait = add("mute", "Genie is thinking…");
+            try {
+                await readEvents(await api("chat/stream", { text }), e => {
+                    if (e.tool) return add("tool", (e.ok ? "✓ " : "✗ ") + e.tool);
+                    const r = e.done;
+                    add("msg", r.reply);
+                    if (r.cart) showCart(r.cart);
+                    if ($("speak").checked) speechSynthesis.speak(new SpeechSynthesisUtterance(r.reply));
+                    const placed = r.reply.match(/^Order (\d+) is/);
+                    if (placed) track(placed[1]).catch(() => { });
+                    shield();
+                });
+            } catch (err) { add("msg", err.message); }
+            wait.remove(); busy = false;
+        }
+
+        document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => enter(b.dataset.go));
+        $("send").onclick = () => send($("text").value);
+        $("text").onkeydown = e => { if (e.key === "Enter") send($("text").value); };
+        $("chips").onclick = e => { if (e.target.tagName === "BUTTON") send(e.target.textContent); };
+
+        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Speech) $("mic").hidden = true;
+        $("mic").onclick = () => {
+            const r = new Speech();
+            r.lang = "en-IN";
+            r.onresult = e => send(e.results[0][0].transcript);
+            r.start();
+        };
+    </script>
+</body>
+
+</html>
