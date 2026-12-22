@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+psycopg[binary]
+mcp>=1.12,<2
+pytest
