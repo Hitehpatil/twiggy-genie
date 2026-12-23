@@ -1,5 +1,5 @@
 """One service layer, shared by REST, MCP and Genie."""
-import hashlib, math, os, secrets, time
+import hashlib, math, os, re, secrets, time
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import update
 from .db import Session, Restaurant, Dish, User, Confirmation, Order
@@ -8,6 +8,9 @@ from .guardrails import normalize, violation
 LARGE, TTL = 2000, 600
 CITIES = {"Bengaluru": (12.9716, 77.5946), "Mumbai": (19.076, 72.8777), "Delhi": (28.6139, 77.209),
           "Hyderabad": (17.385, 78.4867), "Chennai": (13.0827, 80.2707), "Pune": (18.5204, 73.8567)}
+
+# words that describe the diet or meal, not a dish: the filters already handle diet
+IGNORE = {"jain", "veg", "vegetarian", "gluten", "dairy", "free", "food", "meal", "lunch", "dinner", "light", "spicy", "dish"}
 
 class Refused(ValueError): pass
 
@@ -47,11 +50,15 @@ def _view(u, r, d):
 
 def search(uid, query="", cuisine="", max_price=None, min_rating=0, max_eta=None, min_spice=1, veg_only=False):
     with Session() as s:
-        u = s.get(User, uid, with_for_update=True)
+        u = s.get(User, uid)
         q = s.query(Restaurant, Dish).join(Dish, Dish.restaurant_id == Restaurant.id).filter(
             Restaurant.city == u.city, Dish.rating >= min_rating, Dish.spice_level >= min_spice)
-        if query: q = q.filter(Dish.name.ilike(f"%{query}%") | Restaurant.name.ilike(f"%{query}%"))
-        if cuisine: q = q.filter(Restaurant.cuisine.ilike(cuisine))
+        for w in re.findall(r"\w+", query.lower()):
+            if w not in IGNORE:
+                q = q.filter(Dish.name.ilike(f"%{w}%") | Restaurant.name.ilike(f"%{w}%")
+                             | Restaurant.cuisine.ilike(f"%{w}%"))
+        if cuisine and cuisine.lower() not in IGNORE:  # "Indian" matches North and South Indian
+            q = q.filter(Restaurant.cuisine.ilike(f"%{cuisine}%"))
         if max_price: q = q.filter(Dish.price <= max_price)
         if veg_only: q = q.filter(Dish.veg_type == "veg")
         rows = [_view(u, r, d) for r, d in q if is_open(r) and not violation(u, d)]
@@ -115,7 +122,7 @@ def preview(uid, acknowledged_total=None):
 def place(uid, confirmation_id):
     with Session.begin() as s:
         c = s.get(Confirmation, confirmation_id)
-        u = s.get(User, uid)
+        u = s.get(User, uid, with_for_update=True)
         if not c or c.user_id != uid or c.expires < time.time() or c.cart != u.cart:
             raise Refused("invalid, expired or stale confirmation id; preview again")
         # atomic single use: two parallel calls cannot both win
