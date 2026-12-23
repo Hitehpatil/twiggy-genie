@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from . import service as svc
 from .api import router
+from .party import router as party_router
 from .db import init_db
 from .mcp_server import mcp
 from pathlib import Path
@@ -38,6 +39,13 @@ def health():
 @app.get("/")
 def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
+
+
+@app.get("/table")
+def table():
+    return FileResponse(Path(__file__).parent / "static" / "party.html")
+
+app.include_router(party_router)
 
 
 app.include_router(router)
