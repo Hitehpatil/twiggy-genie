@@ -36,6 +36,9 @@ class Trace(list):
         super().append(item)
         if self.emit: self.emit(item)
 
+
+
+
 async def llm(messages, tools):
     url = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
     body = {"model": os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"), "messages": messages, "tools": tools}

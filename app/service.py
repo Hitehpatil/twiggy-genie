@@ -151,3 +151,5 @@ def cancel(uid, order_id):
         if _status(o) not in ("PLACED", "ACCEPTED"): raise Refused("too late to cancel")
         o.cancelled = True
     return track(uid, order_id)
+
+

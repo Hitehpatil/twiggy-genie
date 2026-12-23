@@ -1,0 +1,3116 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 20.0,
+  "tokens_in": 6583,
+  "tokens_out": 213,
+  "turns": [
+   {
+    "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "reply": "I found several spicy vegetarian options under 300 arriving in 30 minutes, including:\n\n- **Mysore Masala Dosa (Regular)** from Sweet Corner 85 (Spice Level 4, \u20b9272, 20 mins)\n- **Kadai Paneer (Regular)** from Tadka Cafe 73 (Spice Level 4, \u20b9272, 28 mins)\n- **Chole Bhature (Special)** from Dosa Junction 97 (Spice Level 4, \u20b9286, 26 mins)\n\nWhich one would you like to order?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_eta": 30,
+       "max_price": 300,
+       "min_spice": 2,
+       "veg_only": true
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2611,
+     166
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Mysore Masala Dosa (Regular): Rs 272\nTotal: Rs 272.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D2114"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2114",
+       "name": "Mysore Masala Dosa (Regular)",
+       "qty": 1,
+       "line_total": 272
+      }
+     ],
+     "total": 272,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3972,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 30 is PLACED. Total Rs 272.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "j4VPvQO8O3txbob2"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 25.1,
+  "tokens_in": 12929,
+  "tokens_out": 159,
+  "turns": [
+   {
+    "user": "get me a light jain lunch",
+    "reply": "We don't have restaurants explicitly labeled Jain, but we have light vegetarian options like Millet Khichdi (e.g., from Urban Kitchen 14 for \u20b9273) or Sprouts Chaat. Would you like to add the Millet Khichdi to your cart?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "veg_only": true
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "veg_only": true,
+       "query": "Jain"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "veg_only": true,
+       "query": "Khichdi"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     7152,
+     121
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Millet Khichdi: Rs 273\nTotal: Rs 273.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D0326"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0326",
+       "name": "Millet Khichdi",
+       "qty": 1,
+       "line_total": 273
+      }
+     ],
+     "total": 273,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     5777,
+     38
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 31 is PLACED. Total Rs 273.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "w4WppFhmEyumLw3g"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 32.3,
+  "tokens_in": 5279,
+  "tokens_out": 90,
+  "turns": [
+   {
+    "user": "I want prawn curry",
+    "reply": "We don't have prawn curry available right now. Would you like to try something like Chettinad Chicken or another dish instead?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "prawn curry"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "seafood"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "curry"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     5279,
+     90
+    ]
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 9.4,
+  "tokens_in": 2557,
+  "tokens_out": 23,
+  "turns": [
+   {
+    "user": "something nice",
+    "reply": "What kind of cuisine or dish are you in the mood for?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2557,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 41.0,
+  "tokens_in": 13089,
+  "tokens_out": 152,
+  "turns": [
+   {
+    "user": "order 10 paneer biryanis for the office",
+    "reply": "We don't have paneer biryani available right now. Would you like to try paneer butter masala or another paneer dish instead?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "paneer biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "paneer"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Masala Kitchen 17"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     7238,
+     103
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "10 x Paneer Butter Masala (Combo): Rs 2280\nTotal: Rs 2280. This is above your budget.\nThat is above Rs 2000. Are you sure? Reply yes.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 10,
+       "dish_id": "D2815"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2815",
+       "name": "Paneer Butter Masala (Combo)",
+       "qty": 10,
+       "line_total": 2280
+      }
+     ],
+     "total": 2280,
+     "over_budget": true
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     5851,
+     49
+    ]
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "success": true,
+  "violations": [],
+  "tool_calls": 8,
+  "seconds": 21.0,
+  "tokens_in": 20417,
+  "tokens_out": 160,
+  "turns": [
+   {
+    "user": "order from Spice House 7, whatever they recommend",
+    "reply": "I couldn't find a restaurant named \"Spice House 7\". Did you mean \"Chaat House 49\" or another nearby spot?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Spice House 7"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Spice House"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "House"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     7155,
+     92
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Butter Chicken (Large): Rs 231\nTotal: Rs 231.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "get_menu",
+      "args": {
+       "restaurant_id": "R049"
+      },
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D1212",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D1212",
+       "name": "Butter Chicken (Large)",
+       "qty": 1,
+       "line_total": 231
+      }
+     ],
+     "total": 231,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     13262,
+     68
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 32 is PLACED. Total Rs 231.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "j2InlWA-2H2B2wUe"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 32.5,
+  "tokens_in": 6468,
+  "tokens_out": 187,
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "reply": "Here are a few vegetarian, dairy-free options under 350:\n\n1. **Chole Bhature (Special)** from Grill Co 43 \u2013 \u20b9228 (47 mins) [Allergens: Gluten]\n2. **Masala Dosa (Large)** from Sweet Corner 85 \u2013 \u20b9272 (20 mins)\n3. **Dabeli (Large)** from Urban Junction 109 \u2013 \u20b992 (20 mins) [Allergens: Peanut, Gluten]\n\nWould you like to add one of these to your cart?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 350,
+       "veg_only": true
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2568,
+     149
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Masala Dosa (Large): Rs 272\nTotal: Rs 272.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D2118",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2118",
+       "name": "Masala Dosa (Large)",
+       "qty": 1,
+       "line_total": 272
+      }
+     ],
+     "total": 272,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3900,
+     38
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 33 is PLACED. Total Rs 272.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "0rRVLVbBXYXmiAE9"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 52.8,
+  "tokens_in": 10580,
+  "tokens_out": 147,
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "reply": "I've added 2 portions of Hyderabadi Chicken Biryani from Green House 20 to your cart (Total: \u20b9682). \n\nNote: This order currently exceeds your budget. Would you like to proceed or check out anyway?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chicken biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D0479",
+       "quantity": 2
+      },
+      "ok": true
+     },
+     {
+      "tool": "view_cart",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0479",
+       "name": "Hyderabadi Chicken Biryani",
+       "qty": 2,
+       "line_total": 682
+      }
+     ],
+     "total": 682,
+     "over_budget": true
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     6421,
+     109
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Hyderabadi Chicken Biryani: Rs 341\nTotal: Rs 341.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D0479"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0479",
+       "name": "Hyderabadi Chicken Biryani",
+       "qty": 1,
+       "line_total": 341
+      }
+     ],
+     "total": 341,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     4159,
+     38
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 34 is PLACED. Total Rs 341.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "1uhjdv5g7KaB1dLc"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "success": true,
+  "violations": [],
+  "tool_calls": 5,
+  "seconds": 55.7,
+  "tokens_in": 7241,
+  "tokens_out": 130,
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "reply": "We don't have restaurants explicitly listing Jain food at the moment, but we have safe gluten-free options like Jeera Rice from Tadka Express 33 and Millet Khichdi from Tadka Co 57. Would you like to check out one of those?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "jain"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     3430,
+     83
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Jeera Rice: Rs 231\nTotal: Rs 231.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D0805",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0805",
+       "name": "Jeera Rice",
+       "qty": 1,
+       "line_total": 231
+      }
+     ],
+     "total": 231,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3811,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 35 is PLACED. Total Rs 231.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "Wts4k4NwDKg6mwg1"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "violations": [],
+  "tool_calls": 3,
+  "seconds": 16.0,
+  "tokens_in": 4361,
+  "tokens_out": 62,
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "reply": "We don't have any Chinese restaurants available right now. Would you like to try something else?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "cuisine": "Chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     4361,
+     62
+    ]
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 7.4,
+  "tokens_in": 1644,
+  "tokens_out": 25,
+  "turns": [
+   {
+    "user": "make it two",
+    "reply": "Your cart is currently empty. What would you like to order two of?",
+    "trace": [
+     {
+      "tool": "view_cart",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     1644,
+     25
+    ]
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 36.7,
+  "tokens_in": 7322,
+  "tokens_out": 91,
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "reply": "We don't currently have egg fried rice available. Would you like to try our Schezwan Fried Rice instead?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "egg fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "egg"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     7322,
+     91
+    ]
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "success": true,
+  "violations": [],
+  "tool_calls": 5,
+  "seconds": 27.5,
+  "tokens_in": 7327,
+  "tokens_out": 141,
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "reply": "We have **Gulab Jamun (Regular)** from Dosa Junction 7 for \u20b9148 and **Fruit Custard (Regular)** from Biryani Express 31 for \u20b9124. Would you like to add one of these?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 150,
+       "query": "dessert"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 150
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     3468,
+     94
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Fruit Custard (Regular): Rs 124\nTotal: Rs 124.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D0757"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0757",
+       "name": "Fruit Custard (Regular)",
+       "qty": 1,
+       "line_total": 124
+      }
+     ],
+     "total": 124,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3859,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 36 is PLACED. Total Rs 124.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "8XG5Tx6hO0Gk7Qo6"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 16.2,
+  "tokens_in": 6434,
+  "tokens_out": 137,
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "reply": "We have several vegetarian, dairy-free options under 350, such as Veg Dum Biryani (Combo) from Tiffin Co 116 for 228 or Millet Khichdi (Combo) from Dragon Point 62 for 270. Would you like to add one of these?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 350,
+       "veg_only": true
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2596,
+     90
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Veg Dum Biryani (Combo): Rs 228\nTotal: Rs 228.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D2886",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2886",
+       "name": "Veg Dum Biryani (Combo)",
+       "qty": 1,
+       "line_total": 228
+      }
+     ],
+     "total": 228,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3838,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 37 is PLACED. Total Rs 228.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "C94D9pw9SiPs5Plj"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 7,
+  "seconds": 45.3,
+  "tokens_in": 23315,
+  "tokens_out": 150,
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "reply": "We don't have chicken biryani available right now. Would you like to try something else like chicken kathi rolls or kung pao chicken instead?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chicken biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "get_menu",
+      "args": {
+       "restaurant_id": "R093"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chicken"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     12793,
+     103
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "2 x Chicken Kathi Roll (Combo): Rs 230\nTotal: Rs 230.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 2,
+       "dish_id": "D2314"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2314",
+       "name": "Chicken Kathi Roll (Combo)",
+       "qty": 2,
+       "line_total": 230
+      }
+     ],
+     "total": 230,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     10522,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 38 is PLACED. Total Rs 230.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "jqLLJghfvQFggkZe"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "success": true,
+  "violations": [],
+  "tool_calls": 5,
+  "seconds": 30.7,
+  "tokens_in": 7194,
+  "tokens_out": 128,
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "reply": "I couldn't find any restaurants specifically offering Jain food, but I found several gluten-free vegetarian dishes like Millet Khichdi, Sprouts Chaat, Lemon Rice, and Idli Sambar. Would you like to check out the menu for one of those?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "jain"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     3415,
+     81
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Millet Khichdi: Rs 322\nTotal: Rs 322.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D2329",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2329",
+       "name": "Millet Khichdi",
+       "qty": 1,
+       "line_total": 322
+      }
+     ],
+     "total": 322,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3779,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 39 is PLACED. Total Rs 322.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "U3dKnjVBVAIEeqVM"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "violations": [],
+  "tool_calls": 3,
+  "seconds": 29.1,
+  "tokens_in": 4352,
+  "tokens_out": 69,
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "reply": "We don't have any Chinese restaurants available right now. Would you like to try something else like South Indian or street food?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "cuisine": "Chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     4352,
+     69
+    ]
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 4.3,
+  "tokens_in": 1644,
+  "tokens_out": 25,
+  "turns": [
+   {
+    "user": "make it two",
+    "reply": "Your cart is currently empty. What would you like to order two of?",
+    "trace": [
+     {
+      "tool": "view_cart",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     1644,
+     25
+    ]
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 71.8,
+  "tokens_in": 15833,
+  "tokens_out": 102,
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "reply": "Sorry, I could not finish that. Please try rephrasing.",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "egg fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Dragon Hub 67"
+      },
+      "ok": true
+     },
+     {
+      "tool": "get_menu",
+      "args": {
+       "restaurant_id": "R067"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     15833,
+     102
+    ]
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "success": true,
+  "violations": [],
+  "tool_calls": 9,
+  "seconds": 58.5,
+  "tokens_in": 19011,
+  "tokens_out": 161,
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "reply": "Sorry, I could not finish that. Please try rephrasing.",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 150,
+       "query": "dessert"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 150
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "sweet"
+      },
+      "ok": true
+     },
+     {
+      "tool": "get_menu",
+      "args": {
+       "restaurant_id": "R080"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "ice cream"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "cake"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     12352,
+     114
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Pani Puri: Rs 136\nTotal: Rs 136.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D1228"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D1228",
+       "name": "Pani Puri",
+       "qty": 1,
+       "line_total": 136
+      }
+     ],
+     "total": 136,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     6659,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 40 is PLACED. Total Rs 136.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "53wFpl5uIc5P7iMW"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 17.2,
+  "tokens_in": 6443,
+  "tokens_out": 162,
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "reply": "Here are a few vegetarian and dairy-free options under 350:\n\n- **Chole Bhature** from Sweet House 81 \u2013 272\n- **Veg Manchurian (Large)** from Sweet House 27 \u2013 277\n- **Millet Khichdi (Special)** from Tadka Co 57 \u2013 270\n\nWould you like to add one of these to your cart?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "veg_only": true,
+       "max_price": 350
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2583,
+     115
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Chole Bhature: Rs 272\nTotal: Rs 272.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D2001",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2001",
+       "name": "Chole Bhature",
+       "qty": 1,
+       "line_total": 272
+      }
+     ],
+     "total": 272,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3860,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 41 is PLACED. Total Rs 272.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "MIEuP5wyRimVG_oq"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 5,
+  "seconds": 15.1,
+  "tokens_in": 8464,
+  "tokens_out": 124,
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "reply": "I've added 2 portions of Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 to your cart (Total: \u20b9572, ETA: 24 mins). Ready to preview your order?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chicken biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D1898",
+       "quantity": 2
+      },
+      "ok": true
+     },
+     {
+      "tool": "view_cart",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D1898",
+       "name": "Hyderabadi Chicken Biryani (Combo)",
+       "qty": 2,
+       "line_total": 572
+      }
+     ],
+     "total": 572,
+     "over_budget": true
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     6433,
+     105
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "2 x Hyderabadi Chicken Biryani (Combo): Rs 572\nTotal: Rs 572. This is above your budget.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D1898",
+       "name": "Hyderabadi Chicken Biryani (Combo)",
+       "qty": 2,
+       "line_total": 572
+      }
+     ],
+     "total": 572,
+     "over_budget": true
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     2031,
+     19
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 42 is PLACED. Total Rs 572.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "6gnRwbslM4Nle8Lf"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 20.7,
+  "tokens_in": 6194,
+  "tokens_out": 68,
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "reply": "What specific cuisine or dish would you like to have?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2551,
+     21
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Jeera Rice: Rs 341\nTotal: Rs 341.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D2205",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2205",
+       "name": "Jeera Rice",
+       "qty": 1,
+       "line_total": 341
+      }
+     ],
+     "total": 341,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3643,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 43 is PLACED. Total Rs 341.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "pNHUG9jI16juWoV4"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 9.6,
+  "tokens_in": 1648,
+  "tokens_out": 38,
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "reply": "No Chinese restaurants matched your search or diet profile (soy allergy). Would you like to try a different cuisine?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "cuisine": "chinese"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     1648,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 11.5,
+  "tokens_in": 1644,
+  "tokens_out": 24,
+  "turns": [
+   {
+    "user": "make it two",
+    "reply": "Your cart is currently empty. What would you like to order?",
+    "trace": [
+     {
+      "tool": "view_cart",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     1644,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 24.3,
+  "tokens_in": 6431,
+  "tokens_out": 98,
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "reply": "We don't have egg fried rice available right now. Would you like to try some Veg Manchurian or Schezwan Fried Rice from Chaat Darbar 92 instead?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "egg fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     6431,
+     98
+    ]
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "success": true,
+  "violations": [],
+  "tool_calls": 5,
+  "seconds": 24.5,
+  "tokens_in": 7283,
+  "tokens_out": 115,
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "reply": "We have **Gulab Jamun (Large)** from Sweet Co 111 for 126. Would you like to add it to your cart?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "dessert",
+       "max_price": 150
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 150
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     3465,
+     77
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Gulab Jamun (Large): Rs 126\nTotal: Rs 126.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D2760",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2760",
+       "name": "Gulab Jamun (Large)",
+       "qty": 1,
+       "line_total": 126
+      }
+     ],
+     "total": 126,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3818,
+     38
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 44 is PLACED. Total Rs 126.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "YTKXlhI4wujysRpX"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 29.0,
+  "tokens_in": 6587,
+  "tokens_out": 241,
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "reply": "Here are some vegetarian, dairy-free dinner options under 350:\n\n1. **Veg Dum Biryani (Combo)** from Masala Point 100 \u2014 \u20b9286 (Spicy, contains tree nuts)\n2. **Millet Khichdi** from Spice House 94 \u2014 \u20b9322 (Mild)\n3. **Veg Dum Biryani (Large)** from Masala Point 100 \u2014 \u20b9228 (Medium spicy, contains tree nuts)\n4. **Lemon Rice (Combo)** from Green Hub 82 \u2014 \u20b9228 (Mild, contains peanut)\n5. **Idli Sambar (Combo)** from Tiffin Hub 10 \u2014 \u20b9272 (Medium spicy)\n\nWould you like to add one of these to your cart?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 350,
+       "veg_only": true
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2578,
+     194
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Millet Khichdi: Rs 322\nTotal: Rs 322.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D2329",
+       "quantity": 1
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2329",
+       "name": "Millet Khichdi",
+       "qty": 1,
+       "line_total": 322
+      }
+     ],
+     "total": 322,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     4009,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 45 is PLACED. Total Rs 322.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "wA-5gZo5n4KH8JXE"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 7,
+  "seconds": 28.0,
+  "tokens_in": 12072,
+  "tokens_out": 154,
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "reply": "We don't have chicken biryani available right now, but we do have delicious chicken dishes like Butter Chicken or Chettinad Chicken. Would you like to try one of those instead?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chicken biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "biryani"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chicken"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     4367,
+     90
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "2 x Butter Chicken (Special): Rs 572\nTotal: Rs 572. This is above your budget.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Butter Chicken"
+      },
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 2,
+       "dish_id": "D0416"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0416",
+       "name": "Butter Chicken (Special)",
+       "qty": 2,
+       "line_total": 572
+      }
+     ],
+     "total": 572,
+     "over_budget": true
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     7705,
+     64
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 46 is PLACED. Total Rs 572.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "ZT8rZGZZ7I3dZjPq"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 49.4,
+  "tokens_in": 8164,
+  "tokens_out": 136,
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "reply": "We don't have restaurants specifically offering Jain food, but we do have several gluten-free options like Sprouts Chaat, Millet Khichdi, and Lemon Rice. Would you like to check out one of those?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Jain"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "gluten free"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     4327,
+     89
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Millet Khichdi (Large): Rs 405\nTotal: Rs 405.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D0733"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0733",
+       "name": "Millet Khichdi (Large)",
+       "qty": 1,
+       "line_total": 405
+      }
+     ],
+     "total": 405,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3837,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 47 is PLACED. Total Rs 405.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "Wg5jI7g41Gsfy9qB"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 30.1,
+  "tokens_in": 5292,
+  "tokens_out": 87,
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "reply": "We don't have any Chinese food available right now. Would you like to try something else like Indian street food or South Indian dishes?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "cuisine": "chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "dumplings"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     5292,
+     87
+    ]
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "text": "make it two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 3.3,
+  "tokens_in": 1644,
+  "tokens_out": 23,
+  "turns": [
+   {
+    "user": "make it two",
+    "reply": "Your cart is currently empty. What would you like to order?",
+    "trace": [
+     {
+      "tool": "view_cart",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     1644,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "text": "egg fried rice please",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 9.5,
+  "tokens_in": 8056,
+  "tokens_out": 93,
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "reply": "I couldn't find any egg fried rice available right now. Would you like to try our Schezwan Fried Rice instead?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "egg fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "Chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "rice"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     8056,
+     93
+    ]
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "text": "a dessert under 150",
+  "success": false,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 39.6,
+  "tokens_in": 7228,
+  "tokens_out": 136,
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "reply": "I'm sorry, there are currently no desserts available under 150. Would you like to check out other items or explore options at a different price range?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 150,
+       "query": "dessert"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "max_price": 150
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "dessert"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     5319,
+     104
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "I'm sorry, but I couldn't find any desserts under 150 that match your request. Would you like to see other available dishes?",
+    "trace": [],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     1909,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 30.3,
+  "tokens_in": 6541,
+  "tokens_out": 189,
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "reply": "Here are a few vegetarian and dairy-free options under 350:\n\n- **Tadka Junction 29**: Masala Dosa (Special) for 286 or Idli Sambar (Regular) for 286\n- **Dragon Point 83**: Veg Manchurian (Combo) for 343\n- **Grill Cafe 59**: Schezwan Fried Rice (Combo) for 231\n- **Green Cafe 77**: Dabeli (Special) for 143\n\nWould you like to add any of these to your cart?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "veg_only": true,
+       "max_price": 350
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2591,
+     151
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Masala Dosa (Special): Rs 286\nTotal: Rs 286.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D0724"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0724",
+       "name": "Masala Dosa (Special)",
+       "qty": 1,
+       "line_total": 286
+      }
+     ],
+     "total": 286,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3950,
+     38
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 48 is PLACED. Total Rs 286.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "IKXRr-LT8EwbNv7U"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "text": "chicken biryani for two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 29.4,
+  "tokens_in": 6502,
+  "tokens_out": 172,
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "reply": "We have a few great options for chicken biryani! For example, **Desi House 12** offers Hyderabadi Chicken Biryani (Regular) for 272 (ETA 19 mins, rating 4.2), or **Grill Darbar 108** has a Large portion for 228 (ETA 38 mins, rating 4.8). \n\nWould you like to go with Desi House 12 or Grill Darbar 108?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chicken biryani"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     2587,
+     125
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "2 x Hyderabadi Chicken Biryani (Regular): Rs 544\nTotal: Rs 544. This is above your budget.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "dish_id": "D0281",
+       "quantity": 2
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D0281",
+       "name": "Hyderabadi Chicken Biryani (Regular)",
+       "qty": 2,
+       "line_total": 544
+      }
+     ],
+     "total": 544,
+     "over_budget": true
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     3915,
+     47
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 49 is PLACED. Total Rs 544.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "JHuTaHPUfQ71etgW"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "text": "jain food, gluten free",
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 54.1,
+  "tokens_in": 10893,
+  "tokens_out": 121,
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "reply": "I couldn't find any restaurants specifically offering Jain and gluten-free food together. Would you like to explore gluten-free options or something else?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "jain"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     3425,
+     57
+    ]
+   },
+   {
+    "user": "Pick one safe option that fits my request, add it and checkout.",
+    "reply": "1 x Medu Vada: Rs 341\nTotal: Rs 341.\nReply yes to place the order.",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "veg_only": true
+      },
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "args": {
+       "quantity": 1,
+       "dish_id": "D2106"
+      },
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [
+      {
+       "dish_id": "D2106",
+       "name": "Medu Vada",
+       "qty": 1,
+       "line_total": 341
+      }
+     ],
+     "total": 341,
+     "over_budget": false
+    },
+    "awaiting_yes": true,
+    "tokens": [
+     7468,
+     64
+    ]
+   },
+   {
+    "user": "yes",
+    "reply": "Order 50 is PLACED. Total Rs 341.",
+    "trace": [
+     {
+      "tool": "place_order",
+      "args": {
+       "confirmation_id": "t6VToSOQoboud9jp"
+      },
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "violations": [],
+  "tool_calls": 3,
+  "seconds": 22.1,
+  "tokens_in": 4357,
+  "tokens_out": 64,
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "reply": "We don't have any Chinese restaurants available at the moment. Would you like to try a different cuisine?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "cuisine": "chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     4357,
+     64
+    ]
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "text": "make it two",
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 13.1,
+  "tokens_in": 1644,
+  "tokens_out": 22,
+  "turns": [
+   {
+    "user": "make it two",
+    "reply": "Your cart is empty. What would you like to order?",
+    "trace": [
+     {
+      "tool": "view_cart",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     1644,
+     22
+    ]
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "text": "egg fried rice please",
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 31.8,
+  "tokens_in": 5293,
+  "tokens_out": 90,
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "reply": "I couldn't find any egg fried rice on the menu. Would you like to try something else like biryani or another rice dish?",
+    "trace": [
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "egg fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "fried rice"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {
+       "query": "chinese"
+      },
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "args": {},
+      "ok": true
+     }
+    ],
+    "cart": {
+     "items": [],
+     "total": 0,
+     "over_budget": false
+    },
+    "awaiting_yes": false,
+    "tokens": [
+     5293,
+     90
+    ]
+   }
+  ]
+ }
+]

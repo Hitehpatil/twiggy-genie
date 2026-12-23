@@ -7,6 +7,8 @@ from . import service as svc
 from .api import router
 from .db import init_db
 from .mcp_server import mcp
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 mcp_app = mcp.streamable_http_app()  # serves /mcp
 
@@ -38,6 +40,13 @@ def health():
 @app.get("/")
 def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
+
+
+
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
+
 
 app.include_router(router)
 
