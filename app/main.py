@@ -28,4 +28,10 @@ def eval_token(p: Profile):
     except svc.Refused as e:
         raise HTTPException(400, str(e))
 
+
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health():
+    return {"ok": True}
+
+
 app.mount("/", mcp_app)  # keep last

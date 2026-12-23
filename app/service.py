@@ -47,7 +47,7 @@ def _view(u, r, d):
 
 def search(uid, query="", cuisine="", max_price=None, min_rating=0, max_eta=None, min_spice=1, veg_only=False):
     with Session() as s:
-        u = s.get(User, uid)
+        u = s.get(User, uid, with_for_update=True)
         q = s.query(Restaurant, Dish).join(Dish, Dish.restaurant_id == Restaurant.id).filter(
             Restaurant.city == u.city, Dish.rating >= min_rating, Dish.spice_level >= min_spice)
         if query: q = q.filter(Dish.name.ilike(f"%{query}%") | Restaurant.name.ilike(f"%{query}%"))
