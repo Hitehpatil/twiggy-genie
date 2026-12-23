@@ -3,54 +3,33 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Twiggy Genie</title>
     <style>
         :root {
-            --bg: #0e1116;
-            --card: #171c24;
-            --line: #2a313c;
-            --text: #eef2f6;
-            --mute: #8b96a5;
-            --hot: #b6f36a
+            --bg: #0d0a17;
+            --card: #181227;
+            --line: #31254d;
+            --text: #f7f2ff;
+            --mute: #a395c2;
+            --hot: #ff4f9a;
+            --lime: #c8ff4d
         }
 
         * {
             box-sizing: border-box
         }
 
+        [hidden] {
+            display: none !important
+        }
+
         body {
             margin: 0;
-            background: radial-gradient(circle at 80% 0, #1d2b1f, var(--bg) 45%);
+            background: radial-gradient(circle at 80% -10%, #43206b, var(--bg) 45%);
             color: var(--text);
             font: 15px system-ui, sans-serif;
             min-height: 100vh
-        }
-
-        main {
-            max-width: 1000px;
-            margin: auto;
-            padding: 16px;
-            display: grid;
-            gap: 16px;
-            grid-template-columns: 1fr 300px
-        }
-
-        h1 {
-            grid-column: 1/-1;
-            margin: 0;
-            font-size: 22px
-        }
-
-        h1 b {
-            color: var(--hot)
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 16px
         }
 
         input,
@@ -60,26 +39,95 @@
             color: var(--text);
             background: var(--bg);
             border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 10px
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin: 3px
         }
 
         button {
             cursor: pointer
         }
 
-        button.go {
-            background: var(--hot);
-            color: #10140c;
-            font-weight: 700;
-            border: 0
+        .go {
+            background: linear-gradient(90deg, var(--hot), #ff8a4f);
+            border: 0;
+            color: #1d0010;
+            font-weight: 800
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 16px;
+            animation: in .35s ease
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
         }
 
         #auth {
-            grid-column: 1/-1;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px
+            max-width: 640px;
+            margin: 8vh auto;
+            text-align: center
+        }
+
+        h1 {
+            font-size: clamp(34px, 6vw, 58px);
+            margin: 8px;
+            color: var(--lime);
+            line-height: 1.05
+        }
+
+        #app {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr) 270px;
+            gap: 14px;
+            padding: 14px
+        }
+
+        nav,
+        aside {
+            position: sticky;
+            top: 14px;
+            align-self: start
+        }
+
+        nav button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: 0
+        }
+
+        nav button.on {
+            background: var(--lime);
+            color: #12170a;
+            font-weight: 800
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px
+        }
+
+        .art {
+            height: 90px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-size: 46px
+        }
+
+        .mute {
+            color: var(--mute);
+            font-size: 13px
         }
 
         #log {
@@ -87,218 +135,396 @@
             overflow: auto;
             display: flex;
             flex-direction: column;
-            gap: 8px
+            gap: 10px
+        }
+
+        #log>* {
+            flex-shrink: 0
         }
 
         .msg {
-            padding: 10px 14px;
-            border-radius: 14px;
-            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            background: var(--bg);
             white-space: pre-wrap;
-            background: var(--bg)
+            max-width: 85%;
+            align-self: flex-start
         }
 
         .me {
             align-self: flex-end;
             background: var(--hot);
-            color: #10140c
+            color: #1d0010
         }
 
-        .tool {
-            font: 12px monospace;
-            color: var(--hot);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 4px 10px;
-            align-self: flex-start
+        .step {
+            color: var(--mute);
+            padding: 3px 0
+        }
+
+        .step.on {
+            color: var(--lime);
+            font-weight: 800
+        }
+
+        @media(max-width:900px) {
+            #app {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            nav,
+            aside {
+                position: static
+            }
+
+            nav {
+                display: flex;
+                overflow: auto
+            }
+
+            nav>* {
+                white-space: nowrap
+            }
+        }
+    </style>
+    <style>
+        .hero {
+            background: linear-gradient(120deg, #7b2ff7, #ff4f9a 60%, #ff9a4f);
+            border-radius: 28px;
+            padding: 28px 28px 40px
+        }
+
+        .hero h1 {
+            color: #fff;
+            margin: 0
+        }
+
+        .bar {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--card);
+            border-radius: 18px;
+            padding: 8px;
+            margin: -22px 16px 10px;
+            box-shadow: 0 12px 30px #0008
+        }
+
+        .bar input:first-child {
+            flex: 1
+        }
+
+        .pill.on {
+            background: var(--lime);
+            color: #12170a;
+            font-weight: 800
         }
 
         .row {
             display: flex;
+            justify-content: space-between;
             gap: 8px;
-            margin-top: 8px;
-            flex-wrap: wrap
+            padding: 4px 0
         }
 
-        #text {
-            flex: 1;
-            min-width: 120px
+        .split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px
         }
 
-        .mute {
+        .big {
+            font-size: 44px;
+            font-weight: 900;
+            color: var(--hot)
+        }
+
+        .tl {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 0;
             color: var(--mute)
         }
 
-        .step {
-            padding: 4px 0;
-            color: var(--mute)
+        .tl i {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            font-style: normal
         }
 
-        .step.on {
-            color: var(--hot);
-            font-weight: 700
+        .tl.done {
+            color: var(--text)
         }
 
-        [hidden] {
-            display: none !important
+        .tl.done i {
+            background: var(--hot)
         }
 
-        @media(max-width:720px) {
-            main {
-                grid-template-columns: 1fr
+        .tl.now i {
+            animation: pulse 1.2s infinite
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 10px #ff4f9a44
             }
+        }
+
+        .avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--hot), var(--lime));
+            display: grid;
+            place-items: center;
+            font-size: 34px
+        }
+
+        #land {
+            max-width: 1000px;
+            margin: auto;
+            padding: 24px
+        }
+
+        #land section {
+            margin: 56px 0
+        }
+
+        #land h2 {
+            font-size: 30px
+        }
+
+        #land .huge {
+            font-size: clamp(40px, 8vw, 80px)
+        }
+
+        .stat b {
+            font-size: 36px;
+            color: var(--lime);
+            display: block
         }
     </style>
 </head>
 
 <body>
-    <main>
-        <h1>Twiggy <b>Genie</b> <a href="/table" style="color:var(--hot);font-size:14px">🍽️ Order with friends</a></h1>
-        <section id="auth" class="card">
-            <input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)">
-            <input id="address" placeholder="Address">
-            <select id="diet">
-                <option>veg</option>
-                <option>jain</option>
-                <option>eggetarian</option>
-                <option>nonveg</option>
-            </select>
-            <input id="allergens" placeholder="Allergies: peanut, dairy">
-            <select id="city">
-                <option>Pune</option>
-                <option>Mumbai</option>
-                <option>Delhi</option>
-                <option>Bengaluru</option>
-                <option>Hyderabad</option>
-                <option>Chennai</option>
-            </select>
-            <input id="budget" type="number" value="500" aria-label="Budget">
-            <button class="go" data-go="signup">Sign up</button><button data-go="login">Log in</button><button
-                data-go="eval/token">Try as guest</button>
-            <span id="error" role="alert"></span>
-        </section>
-        <section id="chat" class="card" hidden>
-            <div id="log" aria-live="polite"></div>
-            <div class="row" id="chips"><button>Something spicy under 300</button><button>Kuch teekha khila
-                    do</button><button>Checkout</button></div>
-            <div class="row">
-                <input id="text" placeholder="What are you craving?"><button id="mic" aria-label="Speak">🎤</button>
-                <button id="send" class="go">Send</button>
-                <label class="mute"><input id="speak" type="checkbox"> read aloud</label>
-            </div>
-        </section>
-        <aside id="side" hidden>
+    <section id="auth" class="card">
+        <h1>Craving?<br>Consider it handled.</h1>
+        <p class="mute">Safe for your diet. Ordered only when you say yes.</p>
+        <input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)"><input
+            id="address" placeholder="Address">
+        <select id="diet">
+            <option>veg</option>
+            <option>jain</option>
+            <option>eggetarian</option>
+            <option>nonveg</option>
+        </select><input id="allergens" placeholder="Allergies: peanut, dairy">
+        <select id="city">
+            <option>Pune</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Bengaluru</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+        </select>
+        <input id="budget" type="number" value="500" aria-label="Budget"><br>
+        <button class="go" data-go="signup">Sign up</button><button data-go="login">Log in</button><button
+            data-go="eval/token">Try as guest</button>
+        <p id="error" role="alert"></p>
+    </section>
+    <div id="app" hidden>
+        <nav class="card"><b>🧞 Twiggy Genie</b><button data-v="genie">💬 Genie</button><button data-v="explore">🧭
+                Explore</button><button data-v="week">🗓️ Week Autopilot</button><button data-v="orders">📦
+                Orders</button><button data-v="profile">🛡️ Profile</button><button data-v="mcp">🔌 Connect
+                AI</button><button onclick="location.href='/table'">🍽️ Group table</button><button id="out">↩ Log
+                out</button></nav>
+        <main>
+            <section id="genie" class="card">
+                <div id="log" aria-live="polite"></div>
+                <div><button class="chip">Something spicy under 300</button><button class="chip">Kuch teekha khila
+                        do</button><button id="usual">⭐ My usual</button></div>
+                <input id="text" placeholder="What are you craving?" style="width:55%"><button id="mic"
+                    aria-label="Speak">🎤</button><button id="send" class="go">Send</button><label class="mute"><input
+                        id="speak" type="checkbox">read aloud</label>
+            </section>
+            <section id="page"></section>
+        </main>
+        <aside>
             <div class="card"><b>🛡️ Safety shield</b>
                 <div id="shield" class="mute"></div>
             </div><br>
             <div class="card"><b>🛒 Cart</b>
-                <div id="cart" class="mute">Empty</div>
+                <div id="cart"></div>
             </div><br>
             <div class="card" id="track" hidden><b>🛵 Live order</b>
                 <div id="steps"></div>
             </div>
         </aside>
-    </main>
+    </div>
     <script>
-        const $ = id => document.getElementById(id);
-        let token = "", busy = false;
-
-        function add(cls, text) {
-            const d = document.createElement("div");
-            d.className = cls; d.textContent = text;
-            $("log").append(d); $("log").scrollTop = 1e9;
-            return d;
+        const $ = id => document.getElementById(id); let token = sessionStorage.token || "", busy = false;
+        function el(tag, cls, ...kids) { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e }
+        function btn(text, fn, cls = "go") { const b = el("button", cls, text); b.onclick = () => Promise.resolve(fn(b)).catch(fail); return b }
+        const log = n => { $("log").append(n); $("log").scrollTop = 1e9; return n }, say = (t, c = "msg") => log(el("div", c, t.replaceAll("**", "")));
+        const call = (p, method = "GET", body) => fetch("/api/" + p, { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: body && JSON.stringify(body) });
+        async function api(p, m, b) { const r = await call(p, m, b), d = await r.json(); if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Please check the form"); return d }
+        function fail(e) { $("app").hidden ? $("error").textContent = e.message : alert(e.message) }
+        function art(name) {
+            const n = name.toLowerCase(), f = [["biryani", "🍛"], ["dosa", "🥞"], ["noodle", "🍜"], ["chinese", "🥡"], ["rice", "🍚"], ["paneer", "🧀"], ["chicken", "🍗"], ["seafood", "🦐"], ["fish", "🐟"], ["dessert", "🍨"], ["healthy", "🥗"], ["street", "🌮"], ["pav", "🍔"], ["south", "🥥"], ["north", "🫓"]].find(([k]) => n.includes(k));
+            const a = el("div", "art", f ? f[1] : "🍲"), h = [...name].reduce((s, c) => s + c.charCodeAt(0), 0) * 37 % 360; a.style.background = `linear-gradient(135deg,hsl(${h} 75% 45%),hsl(${h + 60} 75% 30%))`; return a
         }
-
-        const api = (path, body) => fetch("/api/" + path, {
-            method: body ? "POST" : "GET",
-            headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-            body: body && JSON.stringify(body)
-        });
-
-        async function readEvents(res, onEvent) {
-            if (!res.ok) throw new Error("Request failed: " + res.status);
-            const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-            let buffer = "";
-            for (; ;) {
-                const { value, done } = await reader.read();
-                if (done) return;
-                buffer += value;
-                const parts = buffer.split("\n\n");
-                buffer = parts.pop();
-                parts.forEach(p => onEvent(JSON.parse(p.slice(6))));
-            }
+        const dish = (x, day) => el("div", "card", art(x.name), el("div", "mute", day || ""), el("b", "", x.name), el("div", "mute", `${x.restaurant} · Rs ${x.price} · ${x.eta_minutes} min`), btn("Add", () => api("cart", "PUT", { dish_id: x.dish_id, quantity: x.qty || 1 }).then(showCart)));
+        const grid = nodes => el("div", "grid", ...nodes);
+        function showCart(c) {
+            const lines = (c.items || []).map(i => el("div", "", `${i.qty} × ${i.name} · Rs ${i.line_total} `, btn("✕", () => api("cart", "PUT", { dish_id: i.dish_id, quantity: 0 }).then(showCart), "")));
+            $("cart").replaceChildren(...lines.length ? [...lines, el("b", "", `Total Rs ${c.total}`), btn("Checkout", () => checkout())] : [el("div", "mute", "Empty")]);
         }
-
-        async function enter(path) {
-            const body = {
-                email: $("email").value, password: $("password").value, address: $("address").value,
-                diet: $("diet").value, city: $("city").value, budget: +$("budget").value,
-                allergens: $("allergens").value.split(",").map(s => s.trim()).filter(Boolean)
-            };
-            const res = await api(path, body), data = await res.json();
-            if (!res.ok) { $("error").textContent = typeof data.detail === "string" ? data.detail : "Check the form"; return; }
-            token = data.token;
-            $("auth").hidden = true; $("chat").hidden = $("side").hidden = false;
-            shield();
-            add("msg", "Hi! Tell me what you feel like eating. I only order after you say yes.");
+        async function checkout(ack) {
+            const p = await api("orders/preview" + (ack ? "?acknowledged_total=" + ack : ""), "POST");
+            if (!p.confirmation_id) { if (confirm(`Rs ${p.total} is a large order. Are you sure?`)) await checkout(p.total); return }
+            if (confirm(p.items.map(i => `${i.qty} x ${i.name}`).join("\n") + `\nPlace order for Rs ${p.total}?`)) { const o = await api("orders?confirmation_id=" + p.confirmation_id, "POST"); showCart({}); track(o.order_id); }
         }
-
-        async function shield() {
-            const p = await (await api("profile")).json();
-            $("shield").textContent = `${p.diet} · avoiding ${p.allergens.join(", ") || "nothing"} · budget Rs ${p.budget}`;
+        async function events(res, on) {
+            if (!res.ok) throw new Error("Request failed: " + res.status); const rd = res.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = "";
+            for (; ;) { const { value, done } = await rd.read(); if (done) return; buf += value; const parts = buf.split("\n\n"); buf = parts.pop(); parts.forEach(p => on(JSON.parse(p.slice(6)))) }
         }
-
-        function showCart(cart) {
-            const lines = (cart.items || []).map(i => `${i.qty} × ${i.name}  Rs ${i.line_total}`);
-            $("cart").style.whiteSpace = "pre-wrap";
-            $("cart").textContent = lines.length ? lines.join("\n") + "\nTotal Rs " + cart.total : "Empty";
-        }
-
         async function track(id) {
-            const states = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
-            $("track").hidden = false;
-            await readEvents(await api(`orders/${id}/events`), o => {
-                $("steps").replaceChildren(...states.map(s => {
-                    const d = document.createElement("div");
-                    d.className = "step" + (s === o.status ? " on" : "");
-                    d.textContent = s.replaceAll("_", " ");
-                    return d;
-                }));
-            });
+            const states = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"]; $("track").hidden = false;
+            await events(await call(`orders/${id}/events`), o => $("steps").replaceChildren(...states.map(s => el("div", "step" + (s === o.status ? " on" : ""), s.replaceAll("_", " ")))));
         }
-
         async function send(text) {
-            if (!text.trim() || busy) return;
-            busy = true; $("text").value = ""; add("msg me", text);
-            const wait = add("mute", "Genie is thinking…");
+            if (!text.trim() || busy) return; busy = true; $("text").value = ""; say(text, "msg me"); const wait = say("Genie is thinking…", "mute"); let found = [];
             try {
-                await readEvents(await api("chat/stream", { text }), e => {
-                    if (e.tool) return add("tool", (e.ok ? "✓ " : "✗ ") + e.tool);
-                    const r = e.done;
-                    add("msg", r.reply);
-                    if (r.cart) showCart(r.cart);
+                await events(await call("chat/stream", "POST", { text }), e => {
+                    if (e.tool) { say((e.ok ? "✓ " : "✗ ") + e.tool, "mute"); if (e.dishes && e.dishes.length) found = e.dishes; return }
+                    const r = e.done; if (found.length && !r.awaiting_yes) log(grid(found.map(x => dish(x)))); say(r.reply); if (r.cart) showCart(r.cart);
+                    if (r.awaiting_yes) log(btn("✅ Yes", b => { if (!busy) { b.remove(); send("yes") } }));
                     if ($("speak").checked) speechSynthesis.speak(new SpeechSynthesisUtterance(r.reply));
-                    const placed = r.reply.match(/^Order (\d+) is/);
-                    if (placed) track(placed[1]).catch(() => { });
-                    shield();
-                });
-            } catch (err) { add("msg", err.message); }
+                    const placed = r.reply.match(/^Order (\d+) is/); if (placed) track(placed[1]).catch(() => { }); shield().catch(() => { });
+                })
+            } catch (e) { say(e.message) }
             wait.remove(); busy = false;
         }
+        const pages = {
+            async explore(box) {
+                const all = await api("restaurants"), q = el("input", ""), list = grid([]); q.placeholder = "Search restaurant or cuisine";
+                const draw = () => list.replaceChildren(...all.filter(r => (r.name + r.cuisine).toLowerCase().includes(q.value.toLowerCase())).map(r => el("div", "card", art(r.cuisine), el("b", "", r.name), el("div", "mute", `${r.cuisine} · ★ ${r.rating} · ${r.eta}+ min · from Rs ${r.from} · ${r.safe} safe dishes`),
+                    btn("See menu", async () => list.replaceChildren(btn("← Back", draw, ""), ...(await api(`restaurants/${r.id}/menu`)).map(x => dish(x)))))));
+                q.oninput = draw; draw(); box.append(el("h1", "", "Explore"), q, list);
+            },
+            async week(box) {
+                const money = el("input", ""), out = el("div", ""); money.type = "number"; money.value = 1500; let n = 0;
+                const make = async () => {
+                    const p = await api(`plan?budget=${+money.value}&shuffle=${n++}`);
+                    out.replaceChildren(el("h3", "", `${p.meals.length} of ${p.days} dinners · Rs ${p.total} · Rs ${p.left} saved`), grid(p.meals.map((x, i) => dish(x, "Day " + (i + 1)))))
+                };
+                box.append(el("h1", "", "Week Autopilot"), el("p", "mute", "One budget. Seven safe, different dinners. No more 'what should I eat?'. Each restaurant is ordered separately."), money, btn("Plan my week", make), out);
+            },
+            async orders(box) {
+                const list = await api("orders"), spent = list.filter(o => o.status !== "CANCELLED").reduce((s, o) => s + o.total, 0);
+                box.append(el("h1", "", "Orders"), el("p", "mute", `Rs ${spent} across your last ${list.length} orders`), ...list.map(o => el("div", "card", el("b", "", `#${o.id} · Rs ${o.total} · ${o.status.replaceAll("_", " ")}`), el("div", "mute", o.items.join(", ") + " · " + new Date(o.at * 1000).toLocaleString()),
+                    btn("Track", () => track(o.id), ""), ...["PLACED", "ACCEPTED"].includes(o.status) ? [btn("Cancel", async () => { await api(`orders/${o.id}/cancel`, "POST"); view("orders") }, "")] : [])));
+            },
+            async profile(box) {
+                const p = await api("profile"), f = {};
+                for (const k of ["address", "diet", "allergens", "city", "budget"]) { f[k] = el("input", ""); f[k].value = [p[k] ?? ""].flat().join(", "); box.append(el("div", "", el("div", "mute", k), f[k])) }
+                box.prepend(el("h1", "", "Profile")); box.append(btn("Save", async () => { await api("profile", "PUT", { address: f.address.value, diet: f.diet.value, city: f.city.value, budget: +f.budget.value, allergens: f.allergens.value.split(",").map(s => s.trim()).filter(Boolean) }); await shield(); showCart(await api("cart")) }));
+            },
+            async mcp(box) {
+                box.append(el("h1", "", "Connect your AI"), el("p", "", "Add this MCP server (Streamable HTTP) to Claude Desktop, Cursor or MCP Inspector:"), el("div", "card", location.origin + "/mcp"), el("p", "mute", "Header: Authorization: Bearer <your token>"), btn("Copy my token", async b => { await navigator.clipboard.writeText(token); b.textContent = "Copied" }));
+            }
+        };
+        async function view(v) {
+            document.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v)); $("genie").hidden = v !== "genie";
+            const box = el("div", ""); $("page").replaceChildren(box); if (pages[v]) await pages[v](box);
+        }
+        async function shield() { const p = await api("profile"); $("shield").textContent = `${p.diet} · ${p.city} · avoiding ${p.allergens.join(", ") || "nothing"} · budget Rs ${p.budget}` }
+        async function start() { await shield(); $("auth").hidden = true; $("app").hidden = false; view("genie"); say("Hi! Tell me what you feel like eating. I only order after you say yes."); showCart(await api("cart")) }
+        document.querySelectorAll("[data-go]").forEach(b => b.onclick = async () => { try { token = (await api(b.dataset.go, "POST", { email: $("email").value, password: $("password").value, address: $("address").value, diet: $("diet").value, city: $("city").value, budget: +$("budget").value, allergens: $("allergens").value.split(",").map(s => s.trim()).filter(Boolean) })).token; sessionStorage.token = token; await start() } catch (e) { fail(e) } });
+        document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => view(b.dataset.v).catch(fail));
+        document.querySelectorAll(".chip").forEach(b => b.onclick = () => send(b.textContent));
+        $("send").onclick = () => send($("text").value); $("text").onkeydown = e => { if (e.key === "Enter") send($("text").value) };
+        $("usual").onclick = () => api("usual").then(l => l.length ? log(grid(l.map(x => dish(x)))) : say("No past orders yet.")).catch(fail);
+        $("out").onclick = () => { sessionStorage.clear(); location.reload() };
+        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition; if (!Speech) $("mic").hidden = true;
+        $("mic").onclick = () => { const r = new Speech(); r.lang = "en-IN"; r.onresult = e => send(e.results[0][0].transcript); r.start() };
+        if (token) start().catch(() => { token = ""; sessionStorage.clear() });
+    </script>
+    <script>
+        const land = el("div", ""); land.id = "land";
+        const boxes = (rows, cls = "card") => grid(rows.map(([a, b]) => el("div", cls, el("b", "", a), el("div", "mute", b))));
+        const jump = () => $("auth").scrollIntoView({ behavior: "smooth" });
+        const sec = (t, ...n) => el("section", "", el("h2", "", t), ...n);
+        land.append(
+            el("b", "", "🧞 Twiggy Genie"),
+            el("section", "", el("h1", "huge", "Say the craving. Skip the scrolling."), el("p", "", "Order food in plain English or Hinglish, from our web app or from your own AI assistant. Your diet and allergies are enforced in code, and nothing is ordered until you say yes."), btn("Start ordering →", jump),
+                el("div", "card", el("div", "msg me", "Something spicy under ₹300, no peanuts, I'm vegetarian"), el("p", "mute", "✓ search_restaurants   ✓ add_to_cart   ✓ preview_order"), el("div", "msg", "Here is your preview. Reply yes to place the order."))),
+            boxes([["120", "restaurants"], ["3,000", "dishes"], ["6", "cities"], ["8", "MCP tools"]], "card stat"),
+            sec("What you can do", boxes([["💬 Chat to order", "Multi-turn chat with visible tool calls"], ["🎤 Speak", "Voice in and read-aloud replies"], ["🗓️ Week Autopilot", "A week of different dinners within your budget"], ["🍽️ Group table", "Friends order by link, each with their own diet"], ["⭐ My usual", "Repeats what you order most"], ["🛵 Live tracking", "Watch your order move, step by step"]])),
+            sec("How it works", boxes([["1. Tell us about you", "Diet, allergies, city and budget"], ["2. Say what you want", "Genie searches only safe, open places"], ["3. Check the preview", "Every item and the total"], ["4. Say yes", "Only then is the order placed"]])),
+            sec("Safety you can test", boxes([["Allergen trap", "Unsafe dishes are refused by the server"], ["Big orders", "Above ₹2,000 you are asked again"], ["Hidden instructions", "Restaurant descriptions never reach the AI"], ["No silent orders", "A single-use confirmation id is required"]])),
+            sec("Questions", boxes([["Is this real food?", "No. It is a demo: orders are simulated and nothing is charged."], ["Can I use Claude or Cursor?", "Yes, connect them to our MCP server after signing in."]])),
+            btn("Create your account ↓", jump));
+        $("auth").before(land);
+        new MutationObserver(() => land.hidden = $("auth").hidden).observe($("auth"), { attributes: true });
 
-        document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => enter(b.dataset.go));
-        $("send").onclick = () => send($("text").value);
-        $("text").onkeydown = e => { if (e.key === "Enter") send($("text").value); };
-        $("chips").onclick = e => { if (e.target.tagName === "BUTTON") send(e.target.textContent); };
+        pages.explore = async box => {
+            const [all, me] = await Promise.all([api("restaurants"), api("profile")]);
+            const q = el("input", ""), max = el("input", ""), sort = el("select", ""), closed = el("input", ""), list = grid([]); let cuisine = "All";
+            q.placeholder = "Search dishes or restaurants"; max.placeholder = "Max ₹"; max.type = "number"; closed.type = "checkbox";
+            ["Top rated", "Fastest", "Cheapest"].forEach(t => sort.append(el("option", "", t)));
+            const chips = el("div", "", ...["All", ...new Set(all.map(r => r.cuisine))].map(c => { const b = btn(c, () => { cuisine = c; chips.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw() }, "pill" + (c === "All" ? " on" : "")); return b }));
+            const draw = () => {
+                const t = q.value.toLowerCase();
+                const rows = all.filter(r => (closed.checked || r.open) && (cuisine === "All" || r.cuisine === cuisine) && (!max.value || r.from <= +max.value) && (r.name + " " + r.dishes.join(" ")).toLowerCase().includes(t));
+                if (sort.value === "Fastest") rows.sort((a, b) => a.eta - b.eta); else if (sort.value === "Cheapest") rows.sort((a, b) => a.from - b.from); else rows.sort((a, b) => b.rating - a.rating);
+                list.replaceChildren(...rows.map(r => el("div", "card", art(r.cuisine), el("div", "row", el("b", "", r.name), el("span", "", "★ " + r.rating)), el("div", "mute", `${r.cuisine} · ${r.open ? "Open" : "Closed"} · ${r.eta} min · ${r.km} km · from ₹${r.from}`), el("div", "mute", r.dishes.slice(0, 3).join(" · ")),
+                    ...r.open ? [btn("See menu", async () => list.replaceChildren(btn("← Back", draw, ""), ...(await api(`restaurants/${r.id}/menu`)).map(x => dish(x))))] : [])));
+                if (!rows.length) list.append(el("p", "mute", "Nothing matches. Try another filter."))
+            };
+            [q, max, sort, closed].forEach(x => x.oninput = draw);
+            box.append(el("div", "hero", el("h1", "", "Explore " + me.city), el("p", "", `Only dishes that fit your ${me.diet} diet and avoid ${me.allergens.join(", ") || "nothing"} are shown.`)), el("div", "bar", q, max, sort), chips, el("label", "mute", closed, " Show closed restaurants"), list); draw();
+        };
 
-        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!Speech) $("mic").hidden = true;
-        $("mic").onclick = () => {
-            const r = new Speech();
-            r.lang = "en-IN";
-            r.onresult = e => send(e.results[0][0].transcript);
-            r.start();
+        const STATES = [["PLACED", "Order placed", "📋"], ["ACCEPTED", "Restaurant accepted", "✅"], ["PREPARING", "Preparing", "👨‍🍳"], ["OUT_FOR_DELIVERY", "Out for delivery", "🛵"], ["DELIVERED", "Delivered", "📦"]];
+        let timer;
+        async function openOrder(id) {
+            clearInterval(timer); await view(""); const box = $("page").firstChild;
+            const draw = async () => {
+                if (!box.isConnected) return clearInterval(timer);
+                const o = await api(`orders/${id}/detail`), i = STATES.findIndex(s => s[0] === o.status), left = Math.max(0, Math.ceil(o.at + 4 * o.step - Date.now() / 1000));
+                const time = n => new Date((o.at + n * o.step) * 1000).toLocaleTimeString();
+                box.replaceChildren(el("div", "hero", el("h1", "", o.status === "CANCELLED" ? "Order cancelled" : o.status === "DELIVERED" ? "Delivered. Enjoy! 🎉" : "Order placed! 🎉"), el("p", "", "This page updates live.")),
+                    el("div", "split", el("div", "card", el("h2", "", o.restaurant), el("div", "mute", `Order #${o.id} · ${new Date(o.at * 1000).toLocaleString()}`),
+                        ...(i >= 0 && i < 4 ? [el("div", "big", left + " sec to go"), el("div", "mute", `Real ETA ${o.eta} min = ${o.prep} min prep + ${o.eta - o.prep} min ride · demo clock is faster`)] : []),
+                        ...o.items.map(x => el("div", "row", el("span", "", `${x.qty}× ${x.name}`), el("span", "", "₹" + x.price))), el("div", "row", el("b", "", "Total"), el("b", "", "₹" + o.total)), el("p", "mute", "Delivering to " + o.address),
+                        ...(i === 0 || i === 1 ? [btn("Cancel order", async () => { await api(`orders/${id}/cancel`, "POST"); await draw() }, "")] : [])),
+                        el("div", "card", el("h2", "", "Live status"), ...STATES.map((s, n) => el("div", "tl" + (n <= i ? " done" : "") + (n === i && i < 4 ? " now" : ""), el("i", "", s[2]), el("div", "", el("b", "", s[1]), el("div", "mute", n <= i ? time(n) : "")))))),
+                    btn("← All orders", () => view("orders"), ""));
+                if (i < 0 || i === 4) clearInterval(timer);
+            };
+            await draw(); timer = setInterval(() => draw().catch(() => { }), 2000);
+        }
+        track = id => openOrder(id);
+
+        const oldView = view; view = async v => { await oldView(v); if (v === "orders") $("page").querySelectorAll(".card").forEach(c => { const id = c.textContent.match(/^#(\d+)/); if (id) { c.style.cursor = "pointer"; c.onclick = () => openOrder(id[1]).catch(fail) } }) };
+        document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => view(b.dataset.v).catch(fail));
+
+        pages.profile = async box => {
+            const p = await api("profile"); let diet = p.diet; const chosen = new Set(p.allergens);
+            const pills = (items, on, click) => { const d = el("div", "", ...items.map(x => { const b = btn(x, () => { click(x);[...d.children].forEach(c => c.classList.toggle("on", on(c.textContent))) }, "pill" + (on(x) ? " on" : "")); return b })); return d };
+            const address = el("input", ""), city = el("select", ""), budget = el("input", ""), shown = el("b", "", "₹" + p.budget);
+            address.value = p.address || "";["Pune", "Mumbai", "Delhi", "Bengaluru", "Hyderabad", "Chennai"].forEach(c => city.append(el("option", "", c))); city.value = p.city;
+            budget.type = "range"; budget.min = 100; budget.max = 5000; budget.step = 50; budget.value = p.budget; budget.oninput = () => shown.textContent = "₹" + budget.value;
+            const card = (t, ...n) => el("div", "card", el("h3", "", t), ...n);
+            box.append(el("div", "hero", el("div", "avatar", (p.email || "G")[0].toUpperCase()), el("h1", "", p.email ? p.email.split("@")[0] : "Guest"), el("p", "", p.email || "Guest account")),
+                el("div", "split", card("🥗 Diet", pills(["veg", "jain", "eggetarian", "nonveg"], x => x === diet, x => diet = x)),
+                    card("🚫 Allergies", pills(["peanut", "tree_nut", "dairy", "egg", "gluten", "soy", "shellfish"], x => chosen.has(x), x => chosen.has(x) ? chosen.delete(x) : chosen.add(x))),
+                    card("📍 Delivery", address, city), card("💰 Default budget", budget, shown)),
+                btn("Save profile", async b => { await api("profile", "PUT", { address: address.value, diet, city: city.value, budget: +budget.value, allergens: [...chosen] }); await shield(); showCart(await api("cart")); b.textContent = "Saved ✓" }));
         };
     </script>
 </body>
