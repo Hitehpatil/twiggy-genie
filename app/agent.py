@@ -1,5 +1,5 @@
+import asyncio, json, logging, os, re
 """Genie: an LLM that orders through our own MCP server."""
-import asyncio, json, os, re
 import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
@@ -30,6 +30,7 @@ def learn_allergens(uid, text):
         if merged != u.allergens:
             u.allergens, u.cart = merged, {}
 
+
 class Trace(list):
     def __init__(self, emit): super().__init__(); self.emit = emit
     def append(self, item):
@@ -37,19 +38,48 @@ class Trace(list):
         if self.emit: self.emit(item)
 
 
+# async def llm(messages, tools):
+#     url = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
+#     body = {"model": os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"), "messages": messages, "tools": tools}
+#     async with httpx.AsyncClient(timeout=60) as c:
+#         for attempt in range(3):
+#             r = await c.post(f"{url}/chat/completions", json=body,
+#                              headers={"Authorization": f"Bearer {os.getenv('LLM_API_KEY', '')}"})
+#             if r.status_code not in (429, 503) or attempt == 2: break
+#             await asyncio.sleep(5 * (attempt + 1))
+#         r.raise_for_status()
+#         return r.json()["choices"][0]["message"]
 
+
+
+def _plain(m):
+    """Drop provider-specific fields before sending history to the other provider."""
+    out = {k: m[k] for k in ("role", "content", "tool_call_id") if k in m}
+    if m.get("tool_calls"):
+        out["tool_calls"] = [{k: t[k] for k in ("id", "type", "function")} for t in m["tool_calls"]]
+    return out
 
 async def llm(messages, tools):
-    url = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
-    body = {"model": os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"), "messages": messages, "tools": tools}
+    providers = [(os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai"),
+                  os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"), messages)]
+    if os.getenv("FALLBACK_API_KEY"):
+        providers.append(("https://api.groq.com/openai/v1", os.getenv("FALLBACK_API_KEY"),
+                          os.getenv("FALLBACK_MODEL", "openai/gpt-oss-120b"), [_plain(m) for m in messages]))
     async with httpx.AsyncClient(timeout=60) as c:
         for attempt in range(3):
-            r = await c.post(f"{url}/chat/completions", json=body,
-                             headers={"Authorization": f"Bearer {os.getenv('LLM_API_KEY', '')}"})
-            if r.status_code not in (429, 503) or attempt == 2: break
+            for url, key, model, history in providers:
+                r = await c.post(f"{url}/chat/completions", headers={"Authorization": f"Bearer {key}"},
+                                 json={"model": model, "messages": history, "tools": tools})
+                if r.is_success: break
+                logging.warning("%s returned %s: %s", model, r.status_code, r.text[:400])
+            if r.is_success or r.status_code not in (429, 503) or attempt == 2: break
             await asyncio.sleep(5 * (attempt + 1))
         r.raise_for_status()
-        return r.json()["choices"][0]["message"]
+        data = r.json()
+        used, counts = data.get("usage") or {}, USAGE.get([0, 0])
+        counts[0] += used.get("prompt_tokens", 0)
+        counts[1] += used.get("completion_tokens", 0)
+        return data["choices"][0]["message"]
 
 async def call(session, name, args, trace):
     r = await session.call_tool(name, args)
@@ -64,7 +94,7 @@ def confirm_text(p):
     ask = "Reply yes to place the order." if p["confirmation_id"] else "That is above Rs 2000. Are you sure? Reply yes."
     return f"{lines}\nTotal: Rs {p['total']}.{note}\n{ask}"
 
-async def chat(token, uid, text, emit=None):
+async def chat(token, uid, text  ,emit = None):
     state = chats.setdefault(uid, {"turns": [], "pending": None})
     pending, state["pending"] = state["pending"], None  # any new message cancels it
     learn_allergens(uid, text)
