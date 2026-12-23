@@ -115,8 +115,7 @@ def preview(uid, acknowledged_total=None):
 def place(uid, confirmation_id):
     with Session.begin() as s:
         c = s.get(Confirmation, confirmation_id)
-        # u = s.get(User, uid)
-        u = s.get(User, uid, with_for_update=True)
+        u = s.get(User, uid)
         if not c or c.user_id != uid or c.expires < time.time() or c.cart != u.cart:
             raise Refused("invalid, expired or stale confirmation id; preview again")
         # atomic single use: two parallel calls cannot both win
@@ -151,5 +150,3 @@ def cancel(uid, order_id):
         if _status(o) not in ("PLACED", "ACCEPTED"): raise Refused("too late to cancel")
         o.cancelled = True
     return track(uid, order_id)
-
-
