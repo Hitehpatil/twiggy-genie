@@ -89,7 +89,9 @@ def main():
     a = args.parse_args()
     intents = json.loads((ROOT / "data/intents.json").read_text())[a.start - 1:][:a.limit]
     path, results, errors = ROOT / "evals/results.json", [], 0
-    if a.start > 1 and path.exists():  # resume: keep the earlier results
+    ids = {i["id"] for i in intents}
+    if len(ids) < 40 and path.exists():
+        results = [r for r in json.loads(path.read_text()) if r["id"] not in ids]  # resume: keep the earlier results
         results = [r for r in json.loads(path.read_text()) if r["id"] < a.start]
     for intent in intents:
         try:
