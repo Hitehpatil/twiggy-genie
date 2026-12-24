@@ -162,11 +162,6 @@
 #     return {"reply": reply, "trace": trace, "cart": cart, "awaiting_yes": bool(state["pending"]), "tokens": counts}
 
 
-
-
-# gemini testing
-
-
 """Genie: an LLM that orders through our own MCP server."""
 import asyncio, json, logging, os, re
 import httpx
@@ -192,28 +187,78 @@ YES = re.compile(
     re.I,
 )
 KNOWN = ["peanut", "tree_nut", "dairy", "egg", "gluten", "soy", "shellfish"]
+
+# Only core allergen terms trigger on casual "no X" / "without X" / "bina X".
+# Ordinary swappable ingredients ("no paneer today", "coffee without cream") MUST NOT
+# turn into permanent allergies unless the user explicitly says "allergy/allergic/intolerant".
+CASUAL_ALLERGENS = {
+    "peanut", "peanuts", "groundnut", "groundnuts",
+    "shengdana", "singdana", "moongfali", "mungfali", "shenga", "verkadalai",
+    "tree_nut", "tree nut", "tree nuts", "tree-nut", "tree-nuts", "tree_nuts", "nut", "nuts",
+    "dairy", "milk", "lactose", "doodh", "dudh",
+    "egg", "eggs",
+    "gluten",
+    "soy", "soya", "soybean", "soyabean",
+    "shellfish", "prawn", "prawns", "shrimp", "shrimps", "crab", "lobster", "jhinga", "kolambi",
+}
+
 chats: dict[int, dict] = {}  # in memory: lost on restart
 
-_WORD = "(?:%s)s?\\b" % "|".join(
-    sorted((re.escape(w).replace(r"\_", r"[\s_-]").replace(r"\ ", r"[\s_-]") for w in KNOWN + list(ALIASES)),
-           key=len, reverse=True)
-)
-_LIST = rf"{_WORD}(?:(?:\s*(?:,|&|/|\band\b|\bor\b|\bnor\b|\baur\b))+\s*(?:no\s+|bina\s+)?{_WORD})*"
+def _build_word_re(words):
+    return "(?:%s)s?\\b" % "|".join(
+        sorted((re.escape(w).replace(r"\_", r"[\s_-]").replace(r"\ ", r"[\s_-]") for w in words),
+               key=len, reverse=True)
+    )
+
+_ALL_WORD = _build_word_re(KNOWN + list(ALIASES))
+_ALL_LIST = rf"{_ALL_WORD}(?:(?:\s*(?:,|&|/|\band\b|\bor\b|\bnor\b|\baur\b))+\s*(?:no\s+|bina\s+)?{_ALL_WORD})*"
+
+_CORE_WORD = _build_word_re(CASUAL_ALLERGENS)
+_CORE_LIST = rf"{_CORE_WORD}(?:(?:\s*(?:,|&|/|\band\b|\bor\b|\bnor\b|\baur\b))+\s*(?:no\s+|bina\s+)?{_CORE_WORD})*"
+
+# Reject negated declarations like "I am not allergic to peanuts" or "don't have a peanut allergy"
+_NEG_PREFIX = re.compile(r"(?:\bnot|\bno longer|\bnever|\bneither|\bisn'?t|\baren'?t|\bain'?t|\bdon'?t have|\bdo not have|\bwithout any)\s+(?:a\s+|an\s+|any\s+)?$", re.I)
+
 RANK = ["nonveg", "eggetarian", "veg", "jain"]  # later is stricter
 
+def _extract(matches, word_re):
+    found = []
+    for raw in matches:
+        for word in re.findall(rf"\b{word_re}", raw):
+            clean = word.replace("-", " ").replace("_", " ").strip()
+            found.append(clean if (clean in ALIASES or clean in KNOWN) else clean.rstrip("s"))
+    return found
+
 def said_allergens(text):
-    """Detect allergens mentioned in English or Hinglish (e.g. 'allergy of shengdana', 'bina doodh')."""
+    """Extract only real allergen declarations (never casual 'no paneer' or negated 'not allergic to')."""
     t = text.lower()
-    lists = re.findall(
-        rf"\b(?:no|without|avoid|bina|allergic\s+(?:to|of)|allergy\s+(?:to|of|for)|"
-        rf"intolerant\s+to|intolerance\s+(?:to|of)|can'?t\s+eat|cannot\s+(?:eat|have)|don'?t\s+eat)\s+(?:a\s+|an\s+|any\s+)?({_LIST})",
+    explicit_hits = []
+
+    # 1. Explicit allergy/intolerance statements -> accept ALL aliases (incl. paneer, kaju, shengdana)
+    for m in re.finditer(
+        rf"\b(?:allergic\s+(?:to|of)|allergy\s+(?:to|of|for)|intolerant\s+to|intolerance\s+(?:to|of))\s+(?:a\s+|an\s+|any\s+)?({_ALL_LIST})",
+        t,
+    ):
+        before = t[max(0, m.start() - 32):m.start()]
+        if _NEG_PREFIX.search(before):
+            continue
+        explicit_hits.append(m.group(1))
+
+    for m in re.finditer(rf"\b({_ALL_LIST})[\s-]+(?:allergy|intolerance|se\s+allergy|ki\s+allergy)\b", t):
+        before = t[max(0, m.start() - 32):m.start()]
+        if _NEG_PREFIX.search(before):
+            continue
+        explicit_hits.append(m.group(1))
+
+    # 2. Casual avoidance ("no peanuts", "bina shengdana", "dairy-free") -> ONLY core allergen terms
+    casual_hits = re.findall(
+        rf"\b(?:no|without|avoid|bina|can'?t\s+eat|cannot\s+(?:eat|have)|don'?t\s+eat)\s+(?:a\s+|an\s+|any\s+)?({_CORE_LIST})",
         t,
     )
-    lists += re.findall(rf"\b({_LIST})[\s-]+(?:free|allergy|intolerance|se\s+allergy|ki\s+allergy|nahi\s+khata|nahi\s+khati|nahi\s+chahiye)\b", t)
-    found = []
-    for word in re.findall(rf"\b{_WORD}", " , ".join(lists)):
-        clean = word.replace("-", " ").replace("_", " ").strip()
-        found.append(clean if (clean in ALIASES or clean in KNOWN) else clean.rstrip("s"))
+    casual_hits += re.findall(rf"\b({_CORE_LIST})[\s-]+(?:free|nahi\s+khata|nahi\s+khati|nahi\s+chahiye)\b", t)
+
+    # Filter out "no <word> allergy" false positives
+    found = _extract(explicit_hits, _ALL_WORD) + _extract(casual_hits, _CORE_WORD)
     return normalize(found)
 
 def said_diet(text):
@@ -256,12 +301,34 @@ def _plain(m):
         out["tool_calls"] = [{k: t[k] for k in ("id", "type", "function")} for t in m["tool_calls"]]
     return out
 
+def _gemini_can_accept(messages) -> bool:
+    """Gemini rejects assistant tool_calls that lack extra_content.google.thought_signature."""
+    for m in messages:
+        if m.get("role") == "assistant" and m.get("tool_calls"):
+            for tc in m["tool_calls"]:
+                sig = (tc.get("extra_content") or {}).get("google", {}).get("thought_signature")
+                if not sig:
+                    return False
+    return True
+
 async def llm(messages, tools):
-    providers = [(os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai"),
-                  os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"), messages)]
-    if os.getenv("FALLBACK_API_KEY"):
-        providers.append(("https://api.groq.com/openai/v1", os.getenv("FALLBACK_API_KEY"),
-                          os.getenv("FALLBACK_MODEL", "openai/gpt-oss-120b"), [_plain(m) for m in messages]))
+    has_fallback = bool(os.getenv("FALLBACK_API_KEY"))
+    providers = []
+    # Only send to Gemini when every prior tool_call has its thought_signature (or no fallback exists)
+    if _gemini_can_accept(messages) or not has_fallback:
+        providers.append((
+            os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai"),
+            os.getenv("LLM_API_KEY", ""),
+            os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"),
+            messages,
+        ))
+    if has_fallback:
+        providers.append((
+            "https://api.groq.com/openai/v1",
+            os.getenv("FALLBACK_API_KEY"),
+            os.getenv("FALLBACK_MODEL", "openai/gpt-oss-120b"),
+            [_plain(m) for m in messages],
+        ))
     async with httpx.AsyncClient(timeout=60) as c:
         r = None
         last_err = None

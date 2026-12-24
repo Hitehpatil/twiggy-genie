@@ -573,7 +573,6 @@
 
 
 <!-- //gemini code testing -->
-
 <!doctype html>
 <html lang="en">
 
@@ -971,7 +970,6 @@
             }
         }
 
-        /* Brand & Genie Logo */
         .brand {
             display: inline-flex;
             align-items: center;
@@ -1020,7 +1018,6 @@
             line-height: 1.05
         }
 
-        /* Stickers & Pills */
         .sticker {
             display: inline-flex;
             align-items: center;
@@ -1145,7 +1142,6 @@
             height: 7px
         }
 
-        /* Landing + Auth */
         #entry {
             max-width: 1220px;
             margin: 0 auto;
@@ -1534,10 +1530,9 @@
         .footer-credit {
             color: var(--mango);
             font-weight: 700;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.02em
         }
 
-        /* App Shell */
         #app {
             display: grid;
             grid-template-columns: 238px minmax(0, 1fr) 326px;
@@ -1656,7 +1651,6 @@
             gap: 16px
         }
 
-        /* Genie Chat */
         #genie {
             display: flex;
             flex-direction: column;
@@ -1922,7 +1916,6 @@
             margin: 0
         }
 
-        /* Big Food & Restaurant Cards */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(242px, 1fr));
@@ -2097,7 +2090,6 @@
             color: var(--mango)
         }
 
-        /* Page Heroes & Layout */
         .page-hero {
             position: relative;
             border-radius: 26px;
@@ -2224,7 +2216,6 @@
             color: var(--mint)
         }
 
-        /* SafeSwap Side-by-Side Card + Kitchen Safety Card */
         .swap-grid {
             display: flex;
             flex-direction: column;
@@ -2313,6 +2304,12 @@
             line-height: 1.5
         }
 
+        .kitchen-note-hint {
+            font-size: 11.5px;
+            color: #665243;
+            margin: 6px 0 0
+        }
+
         .lang-bar {
             display: flex;
             gap: 6px;
@@ -2335,7 +2332,6 @@
             font-weight: 800
         }
 
-        /* Orders & Live Real-Time Tracker */
         .order-card {
             background: var(--surface);
             border: 2px solid var(--hard);
@@ -2515,7 +2511,6 @@
             animation: pulseChili 1.3s infinite
         }
 
-        /* Profile & MCP */
         .profile-hero-inner {
             display: flex;
             align-items: center;
@@ -2570,7 +2565,6 @@
             margin: 8px 0
         }
 
-        /* Right Rail */
         aside {
             position: sticky;
             top: 16px;
@@ -2733,7 +2727,6 @@
             animation: pulseChili 1.2s infinite
         }
 
-        /* Modal, Toast, Confetti */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -2918,7 +2911,6 @@
 </head>
 
 <body>
-    <!-- ========== LANDING + AUTH ========== -->
     <div id="entry">
         <header class="topbar">
             <a class="brand" href="/">
@@ -2946,9 +2938,9 @@
                     <span class="hand">no sneaky peanuts ever!</span>
                 </div>
                 <h1 class="hero-title">Crave it.<br>Shout it.<br><span class="hi">Eat safe.</span></h1>
-                <p class="hero-sub">Order from Genie or inside Claude, Cursor &amp; ChatGPT. SafeSwap rescues blocked
-                    cravings, and every order includes a multilingual Kitchen Safety Card in Hindi, Marathi, Tamil,
-                    Kannada &amp; English.</p>
+                <p class="hero-sub">Order from Genie or inside Claude, Cursor &amp; ChatGPT. Rule-based SafeSwap pairs
+                    blocked cravings with close safe picks, and every order includes a copyable kitchen note built from
+                    fixed translated templates.</p>
 
                 <div class="demo-win">
                     <span class="demo-note">live preview!</span>
@@ -2961,12 +2953,12 @@
                         <div style="display:flex;flex-wrap:wrap;gap:7px">
                             <span class="trace-pill ok">✓ search_restaurants</span>
                             <span class="trace-pill bad">✗ peanut dish blocked</span>
-                            <span class="trace-pill ok">✓ SafeSwap twin ready</span>
+                            <span class="trace-pill ok">✓ add_to_cart</span>
                             <span class="trace-pill ok">✓ preview_order</span>
                         </div>
                         <div class="demo-b">
                             Locked in <b>Kolhapuri Paneer Masala</b> (₹245 · 26 min · 🌶️🌶️🌶️). Peanut-free &amp; veg
-                            verified. Hindi Kitchen Safety Card attached!
+                            verified in backend code. Reply <b>yes</b> to place!
                         </div>
                     </div>
                 </div>
@@ -3014,7 +3006,7 @@
                         </select>
                     </div>
                     <div class="field"><label for="allergens">Allergies</label><input id="allergens"
-                            placeholder="peanut, dairy, gluten"></div>
+                            placeholder="peanut, shengdana, dairy, gluten"></div>
                 </div>
 
                 <button type="button" id="authSubmit" class="btn-primary btn-block">Let's eat →</button>
@@ -3036,14 +3028,14 @@
             <p>Enforced in Python backend code — never left to LLM vibes.</p>
             <div class="feat-grid">
                 <div class="feat-card">
-                    <div class="feat-ico mint">🔁</div><b>SafeSwap rescue</b>
-                    <div class="mute">Blocked cravings turn into 1-tap safe twins with match scores and exact violation
-                        reasons.</div>
+                    <div class="feat-ico mint">🔁</div><b>SafeSwap (rule-based)</b>
+                    <div class="mute">When a dish is blocked, it matches the closest safe dish by cuisine, spice, price,
+                        rating, and ETA.</div>
                 </div>
                 <div class="feat-card">
-                    <div class="feat-ico">🧾</div><b>5-language safety card</b>
-                    <div class="mute">Auto-generates allergy &amp; Jain instructions in English, Hindi, Marathi, Tamil
-                        &amp; Kannada.</div>
+                    <div class="feat-ico">🧾</div><b>Kitchen Safety Card</b>
+                    <div class="mute">Builds a copyable note from fixed translated templates using your saved profile
+                        (not sent automatically).</div>
                 </div>
                 <div class="feat-card">
                     <div class="feat-ico chili">🧱</div><b>Injection firewall</b>
@@ -3059,11 +3051,10 @@
 
         <footer class="footer-note">
             <span>TWIGGY GENIE</span>
-            <span class="footer-credit">Made with ♥ by Hitesh Patil</span>
+            <span class="footer-credit"> ♥ Made by Hitesh Patil</span>
         </footer>
     </div>
 
-    <!-- ========== MAIN APP ========== -->
     <div id="app" hidden>
         <nav class="sidebar" aria-label="Primary navigation">
             <div class="brand" style="padding:2px 2px 10px">
@@ -3161,7 +3152,6 @@
     <div id="toasts" aria-live="polite"></div>
 
     <script>
-        /* Custom smiling Genie Spirit + Magic Food Lamp SVG logo */
         const GENIE_SVG = `
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M24 9c0-2 2-3 2-5M33 8c0-2 2-3 2-5M41 11c0-1.6 1.6-2.4 1.6-4" stroke="#FFF6E5" stroke-width="2.6" stroke-linecap="round"/>
@@ -3189,7 +3179,6 @@
             ["DELIVERED", "Delivered!", "🎉"],
         ];
 
-        /* Synthesized Kitchen Sound Effects (zero external files) */
         const SFX = (() => {
             let ctx = null, muted = localStorage.twiggy_mute === "1";
             function ac() {
@@ -3290,7 +3279,6 @@
             });
         }
 
-        /* API & SSE */
         const call = (p, method = "GET", body) =>
             fetch("/api/" + p, {
                 method,
@@ -3324,8 +3312,7 @@
             }
         }
 
-        /* Multilingual Kitchen Safety Card Widget */
-        async function buildKitchenCard(initialLang = localStorage.kitchen_lang || "hi", compact = false) {
+        async function buildKitchenCard(initialLang = localStorage.kitchen_lang || "en", compact = false) {
             const holder = el("div", "kitchen-card" + (compact ? " compact" : ""), el("div", "mute small", "Loading Kitchen Safety Card…"));
             async function load(code) {
                 localStorage.kitchen_lang = code;
@@ -3336,7 +3323,7 @@
                     langBar,
                     el("ul", "", ...c.lines.map(ln => el("li", "", ln))),
                     el("div", "row",
-                        compact ? el("span", "small", "Share with kitchen/rider") : el("span", "small", c.footer),
+                        el("span", "small", c.footer),
                         el("div", "",
                             btn("📋 Copy", async () => { await navigator.clipboard.writeText(c.copy_text); SFX.pop(); toast("Kitchen note copied!", "ok"); }, "btn-primary btn-sm"),
                             btn("🔊 Speak", () => {
@@ -3347,14 +3334,14 @@
                                 speechSynthesis.speak(u);
                             }, "btn-sm")
                         )
-                    )
+                    ),
+                    el("div", "kitchen-note-hint", c.note || "Fixed template from your saved profile — copy or show manually.")
                 );
             }
-            load(initialLang).catch(() => holder.replaceChildren(el("div", "small", "Kitchen Safety Card unavailable (update api.py first).")));
+            load(initialLang).catch(() => holder.replaceChildren(el("div", "small", "Kitchen Safety Card unavailable.")));
             return holder;
         }
 
-        /* Big Food Visuals */
         function foodTheme(text) {
             const n = (text || "").toLowerCase();
             const map = [
@@ -3438,7 +3425,6 @@
 
         const grid = nodes => el("div", "grid", ...nodes);
 
-        /* Cart & Checkout (with Kitchen Safety Card preview!) */
         function showCart(c) {
             const items = c?.items || [];
             const total = c?.total || 0;
@@ -3514,7 +3500,6 @@
             openOrder(o.order_id);
         }
 
-        /* Real-Time 1-Second Live Countdown + Ring + Scooter Track */
         function stopTrackTimers() {
             clearInterval(trackPollTimer);
             clearInterval(trackTickTimer);
@@ -3668,7 +3653,6 @@
             }, 1000);
         }
 
-        /* Genie Chat */
         const chatScroll = () => { $("log").scrollTop = $("log").scrollHeight; };
         function say(text, who = "bot") {
             const wrap = el("div", "msg-wrap " + who, el("div", "msg" + (who === "me" ? " me" : ""), (text || "").replaceAll("**", "")));
@@ -3733,7 +3717,6 @@
             return `${part} What are we craving? Try English or Hinglish — I only place the order when you say yes.`;
         }
 
-        /* Views */
         const pages = {
             async explore(box) {
                 const [all, me] = await Promise.all([api("restaurants"), api("profile")]);
@@ -3824,7 +3807,7 @@
 
             async safeswap(box, initialQuery = "") {
                 const q = el("input", "");
-                q.placeholder = "Try a risky craving: peanut, paneer, chicken, prawn, noodles…";
+                q.placeholder = "Try a blocked dish: peanut, paneer, chicken, prawn, noodles…";
                 q.value = initialQuery || "";
                 const out = el("div", "swap-grid");
                 const stats = el("span", "mono small mute", "");
@@ -3843,17 +3826,21 @@
                     }
                     out.replaceChildren(...d.pairs.map(p => {
                         const b = p.blocked, s = p.swap;
+                        const strong = p.match_score >= 50;
                         return el("div", "swap-pair",
                             el("div", "swap-blocked",
                                 el("div", "row", el("span", "sticker s-chili", "❌ BLOCKED"), el("span", "mono small mute", `₹${b.price}`)),
                                 el("div", "card-title-row", vegMark(b.veg_type), el("b", "", b.name)),
                                 el("div", "mute small", `${b.restaurant} · ${b.cuisine}`),
                                 el("div", "swap-reason", "🛡️ " + b.reason),
-                                el("div", "mute small", "Intercepted in server code before reaching cart or LLM.")
+                                el("div", "mute small", "Blocked in backend code before cart or LLM.")
                             ),
                             el("div", "swap-arrow", "→"),
                             s ? el("div", "swap-safe",
-                                el("div", "row", el("span", "sticker s-mint", `✅ ${p.match_score}% MATCH`), el("span", "mono small", `${s.eta_minutes}m · ★ ${s.rating}`)),
+                                el("div", "row",
+                                    el("span", "sticker " + (strong ? "s-mint" : "s-mango"), strong ? `✅ ${p.match_score}/100 MATCH` : `CLOSEST · ${p.match_score}/100`),
+                                    el("span", "mono small", `${s.eta_minutes}m · ★ ${s.rating}`)
+                                ),
                                 el("div", "card-title-row", vegMark(s.veg_type), el("b", "", s.name)),
                                 el("div", "mute small", s.restaurant),
                                 el("div", "shield-tags", ...p.match_reasons.map(r => el("span", "sticker s-paper", r))),
@@ -3878,10 +3865,10 @@
                 box.append(
                     el("div", "page-hero",
                         el("h1", "", "SafeSwap"),
-                        el("p", "", "Turn blocked cravings into instant safe twins — plus a Kitchen Safety Card in 5 Indian languages.")
+                        el("p", "", "Rule-based matching pairs blocked dishes with the closest safe pick using cuisine, spice, price, rating, and ETA — plus fixed translated kitchen notes you can copy or show.")
                     ),
                     el("div", "card",
-                        el("div", "row", inputWrap, btn("Find safe twin →", () => runSwap(), "btn-primary")),
+                        el("div", "row", inputWrap, btn("Find safe pick →", () => runSwap(), "btn-primary")),
                         el("div", "toolbar-row",
                             el("div", "chip-rail", ...["peanut", "paneer", "chicken", "prawn", "dosa", "noodles"].map(w => btn(w, () => runSwap(w), "pill"))),
                             stats
