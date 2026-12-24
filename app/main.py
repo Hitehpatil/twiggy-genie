@@ -35,7 +35,7 @@ def eval_token(p: Profile):
 def health():
     return {"ok": True}
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
 
