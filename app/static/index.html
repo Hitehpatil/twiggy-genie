@@ -1,3 +1,4 @@
+<!-- working code below one
 <!doctype html>
 <html lang="en">
 
@@ -526,6 +527,3607 @@
                     card("📍 Delivery", address, city), card("💰 Default budget", budget, shown)),
                 btn("Save profile", async b => { await api("profile", "PUT", { address: address.value, diet, city: city.value, budget: +budget.value, allergens: [...chosen] }); await shield(); showCart(await api("cart")); b.textContent = "Saved ✓" }));
         };
+    </script>
+</body>
+
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- //gemini code testing -->
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Twiggy Genie — Late-Night Cravings, Safely Handled</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&family=Unbounded:wght@600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #221917;
+            --bg-deep: #18110f;
+            --surface: #2d221f;
+            --surface-2: #382b27;
+            --surface-3: #453530;
+            --ink: #fff6e6;
+            --ink-2: #dfd0be;
+            --mute: #b09a89;
+            --line: #4b3a34;
+            --hard: #100a08;
+            --mango: #ffc233;
+            --mango-2: #ffda6b;
+            --chili: #ff5533;
+            --mint: #2ce59b;
+            --berry: #ff77aa;
+            --paper: #fff6e5;
+            --paper-ink: #221917;
+            --r-lg: 22px;
+            --pop-sm: 3px 3px 0 var(--hard);
+            --pop: 5px 5px 0 var(--hard);
+            --pop-lg: 7px 7px 0 var(--hard);
+            --font-display: "Unbounded", system-ui, sans-serif;
+            --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+            --font-hand: "Caveat", cursive;
+            --font-mono: "Space Mono", ui-monospace, monospace;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.48;
+            color: var(--ink);
+            background:
+                radial-gradient(820px 440px at 86% -4%, rgba(255, 85, 51, .24) 0%, transparent 62%),
+                radial-gradient(760px 420px at 6% 10%, rgba(255, 194, 51, .16) 0%, transparent 60%),
+                radial-gradient(620px 460px at 50% 95%, rgba(44, 229, 155, .11) 0%, transparent 62%),
+                var(--bg);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: .045;
+            background-image: radial-gradient(#fff 0.7px, transparent 0.7px);
+            background-size: 4px 4px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 0;
+            line-height: 1.08;
+            letter-spacing: -0.02em
+        }
+
+        .disp {
+            font-family: var(--font-display);
+            letter-spacing: -0.03em
+        }
+
+        .hand {
+            font-family: var(--font-hand);
+            font-weight: 700;
+            letter-spacing: 0.01em
+        }
+
+        .mono {
+            font-family: var(--font-mono)
+        }
+
+        .mute {
+            color: var(--mute);
+            font-size: 13px
+        }
+
+        .small {
+            font-size: 12.5px
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 2px solid var(--line);
+            background: var(--surface-2);
+            color: var(--ink);
+            border-radius: 13px;
+            padding: 9px 15px;
+            font-weight: 700;
+            font-size: 13.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: var(--pop-sm);
+            transition: transform .12s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease, background .15s ease, border-color .15s ease;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translate(-1px, -2px);
+            box-shadow: 4px 5px 0 var(--hard);
+            border-color: var(--mango)
+        }
+
+        button:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--hard)
+        }
+
+        button:disabled {
+            opacity: .52;
+            cursor: not-allowed;
+            box-shadow: none
+        }
+
+        input,
+        select {
+            width: 100%;
+            background: var(--bg-deep);
+            border: 2px solid var(--line);
+            border-radius: 13px;
+            padding: 10px 13px;
+            font-size: 14px;
+            color: var(--ink);
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        input::placeholder {
+            color: #8c7869
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--mango);
+            box-shadow: 0 0 0 3px rgba(255, 194, 51, .2)
+        }
+
+        .btn-primary {
+            background: var(--mango);
+            border-color: var(--hard);
+            color: #1c120d;
+            font-weight: 800
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--mango-2);
+            border-color: var(--hard)
+        }
+
+        .btn-hot {
+            background: var(--chili);
+            border-color: var(--hard);
+            color: #fffaf0;
+            font-weight: 800
+        }
+
+        .btn-hot:hover:not(:disabled) {
+            background: #ff6b4a;
+            border-color: var(--hard)
+        }
+
+        .btn-safe {
+            background: var(--mint);
+            border-color: var(--hard);
+            color: #092418;
+            font-weight: 800
+        }
+
+        .btn-safe:hover:not(:disabled) {
+            background: #52efb0;
+            border-color: var(--hard)
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+            color: var(--ink-2)
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: var(--surface-2);
+            border-color: var(--line);
+            box-shadow: none;
+            transform: none
+        }
+
+        .btn-danger {
+            background: rgba(255, 85, 51, .16);
+            border-color: var(--chili);
+            color: #ff9c88;
+            box-shadow: none
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: var(--chili);
+            color: #fff
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 12.5px;
+            border-radius: 10px
+        }
+
+        .btn-block {
+            width: 100%
+        }
+
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--line);
+            border-radius: var(--r-lg);
+            padding: 18px;
+            box-shadow: var(--pop);
+            animation: popIn .32s cubic-bezier(.22, 1.25, .36, 1) both;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(.98)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @keyframes floatGenie {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-1deg)
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(2deg)
+            }
+        }
+
+        @keyframes steamRise {
+            0% {
+                opacity: 0;
+                transform: translateY(4px) scale(.9)
+            }
+
+            45% {
+                opacity: .75
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-16px) scale(1.15)
+            }
+        }
+
+        @keyframes pulseMint {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(44, 229, 155, .6)
+            }
+
+            50% {
+                box-shadow: 0 0 0 7px rgba(44, 229, 155, 0)
+            }
+        }
+
+        @keyframes pulseChili {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 85, 51, .6)
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(255, 85, 51, 0)
+            }
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            100% {
+                transform: rotate(0)
+            }
+
+            25% {
+                transform: rotate(-7deg) scale(1.06)
+            }
+
+            75% {
+                transform: rotate(7deg) scale(1.06)
+            }
+        }
+
+        @keyframes dotBounce {
+
+            0%,
+            80%,
+            100% {
+                transform: translateY(0);
+                opacity: .4
+            }
+
+            40% {
+                transform: translateY(-5px);
+                opacity: 1
+            }
+        }
+
+        @keyframes scooterBob {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) rotate(-3deg)
+            }
+
+            50% {
+                transform: translate(-50%, -62%) rotate(3deg)
+            }
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+
+        /* Brand & Genie Logo */
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--ink);
+            text-decoration: none
+        }
+
+        .genie-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #ff6c33, #ffbe2e);
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop-sm);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            animation: floatGenie 3.6s ease-in-out infinite;
+        }
+
+        .brand:hover .genie-badge {
+            animation: wiggle .45s ease
+        }
+
+        .genie-badge svg {
+            width: 34px;
+            height: 34px;
+            display: block
+        }
+
+        .brand-txt b {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 15.5px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1
+        }
+
+        .brand-txt span {
+            font-family: var(--font-hand);
+            font-size: 17px;
+            color: var(--mango);
+            display: block;
+            line-height: 1.05
+        }
+
+        /* Stickers & Pills */
+        .sticker {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            border: 2px solid var(--hard);
+            box-shadow: 2px 2px 0 var(--hard);
+            white-space: nowrap;
+        }
+
+        .s-mint {
+            background: var(--mint);
+            color: #082418
+        }
+
+        .s-mango {
+            background: var(--mango);
+            color: #1b120d
+        }
+
+        .s-chili {
+            background: var(--chili);
+            color: #fffaf0
+        }
+
+        .s-paper {
+            background: var(--paper);
+            color: var(--paper-ink)
+        }
+
+        .s-dark {
+            background: var(--surface-3);
+            color: var(--ink)
+        }
+
+        .tilt-l {
+            transform: rotate(-2.5deg)
+        }
+
+        .pill {
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 12.5px;
+            box-shadow: 2px 2px 0 var(--hard)
+        }
+
+        .pill.on {
+            background: var(--mango);
+            border-color: var(--hard);
+            color: #1c120d
+        }
+
+        .pill.safe-on {
+            background: var(--mint);
+            border-color: var(--hard);
+            color: #082418
+        }
+
+        .pill.danger-on {
+            background: var(--chili);
+            border-color: var(--hard);
+            color: #fff
+        }
+
+        .veg-mark {
+            width: 17px;
+            height: 17px;
+            border-radius: 4px;
+            display: inline-grid;
+            place-items: center;
+            background: #fff;
+            border: 2px solid #15803d;
+            flex-shrink: 0;
+            box-shadow: 1px 1px 0 var(--hard);
+        }
+
+        .veg-mark i {
+            width: 7.5px;
+            height: 7.5px;
+            border-radius: 50%;
+            background: #15803d;
+            display: block
+        }
+
+        .veg-mark.nonveg {
+            border-color: #c62828
+        }
+
+        .veg-mark.nonveg i {
+            width: 0;
+            height: 0;
+            border-radius: 0;
+            background: none;
+            border-left: 4.5px solid transparent;
+            border-right: 4.5px solid transparent;
+            border-bottom: 8px solid #c62828;
+        }
+
+        .veg-mark.egg {
+            border-color: #b45309
+        }
+
+        .veg-mark.egg i {
+            background: #b45309
+        }
+
+        .veg-mark.jain {
+            border-color: #0d9488
+        }
+
+        .veg-mark.jain i {
+            background: #0d9488;
+            border-radius: 1px;
+            transform: rotate(45deg);
+            width: 7px;
+            height: 7px
+        }
+
+        /* Landing + Auth */
+        #entry {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 20px 64px
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0 12px;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .marquee-wrap {
+            overflow: hidden;
+            background: var(--mango);
+            color: #1b120d;
+            border: 2px solid var(--hard);
+            border-radius: 14px;
+            box-shadow: var(--pop-sm);
+            padding: 8px 0;
+            margin: 10px 0 28px;
+            transform: rotate(-0.8deg);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 34px;
+            width: max-content;
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            animation: marquee 24s linear infinite;
+        }
+
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused
+        }
+
+        .entry-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.18fr) minmax(330px, 430px);
+            gap: 34px;
+            align-items: start;
+            padding-bottom: 40px
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px
+        }
+
+        .hero-eyebrow .hand {
+            font-size: 23px;
+            color: var(--mango);
+            transform: rotate(-2deg);
+            display: inline-block
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 900;
+            line-height: 1.03;
+            letter-spacing: -0.04em;
+            margin-bottom: 16px
+        }
+
+        .hero-title .hi {
+            color: var(--mango);
+            display: inline-block;
+            position: relative
+        }
+
+        .hero-title .hi::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--chili);
+            z-index: -1;
+            transform: rotate(-1deg)
+        }
+
+        .hero-sub {
+            font-size: 16.5px;
+            color: var(--ink-2);
+            max-width: 560px;
+            margin: 0 0 24px;
+            line-height: 1.55
+        }
+
+        .demo-win {
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            border-radius: 26px;
+            padding: 18px;
+            box-shadow: var(--pop-lg);
+            max-width: 580px;
+            position: relative
+        }
+
+        .demo-note {
+            position: absolute;
+            top: -18px;
+            right: 18px;
+            font-family: var(--font-hand);
+            font-size: 22px;
+            background: var(--berry);
+            color: #1c0c14;
+            padding: 2px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--hard);
+            box-shadow: 2px 2px 0 var(--hard);
+            transform: rotate(3deg);
+        }
+
+        .demo-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 11px;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed var(--line);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--mute)
+        }
+
+        .demo-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .demo-u {
+            align-self: flex-end;
+            background: var(--chili);
+            color: #fffaf0;
+            border: 2px solid var(--hard);
+            box-shadow: 3px 3px 0 var(--hard);
+            padding: 10px 14px;
+            border-radius: 16px 16px 4px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            max-width: 86%
+        }
+
+        .demo-b {
+            align-self: flex-start;
+            background: var(--paper);
+            color: var(--paper-ink);
+            border: 2px solid var(--hard);
+            box-shadow: 3px 3px 0 var(--hard);
+            padding: 12px 15px;
+            border-radius: 16px 16px 16px 4px;
+            font-size: 14px;
+            max-width: 94%
+        }
+
+        .trace-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            border: 2px solid var(--hard);
+            box-shadow: 2px 2px 0 var(--hard)
+        }
+
+        .trace-pill.ok {
+            background: var(--mint);
+            color: #082418
+        }
+
+        .trace-pill.bad {
+            background: var(--chili);
+            color: #fff
+        }
+
+        .auth-card {
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            border-radius: 26px;
+            padding: 22px;
+            box-shadow: var(--pop-lg);
+            position: sticky;
+            top: 18px
+        }
+
+        .seg {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--bg-deep);
+            border: 2px solid var(--line);
+            padding: 4px;
+            border-radius: 14px;
+            gap: 4px;
+            margin-bottom: 18px
+        }
+
+        .seg button {
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            padding: 8px 6px;
+            font-size: 12.5px;
+            color: var(--mute);
+            transform: none !important
+        }
+
+        .seg button.on {
+            background: var(--mango);
+            color: #1c120d;
+            border: 2px solid var(--hard);
+            box-shadow: 2px 2px 0 var(--hard)
+        }
+
+        .field {
+            margin-bottom: 12px
+        }
+
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--mango);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            margin-bottom: 5px
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        #error {
+            margin: 10px 0 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ff8c75;
+            text-align: center;
+            min-height: 18px
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 18px 0 54px
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--pop);
+            transition: transform .18s ease
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px) rotate(-1deg)
+        }
+
+        .stat-card b {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--mango);
+            line-height: 1.05;
+            margin-bottom: 6px
+        }
+
+        .stat-card:nth-child(2) b {
+            color: var(--chili)
+        }
+
+        .stat-card:nth-child(3) b {
+            color: var(--mint)
+        }
+
+        .stat-card:nth-child(4) b {
+            color: var(--berry)
+        }
+
+        .land-sec {
+            margin: 54px 0
+        }
+
+        .land-sec h2 {
+            font-family: var(--font-display);
+            font-size: clamp(22px, 3vw, 30px);
+            margin-bottom: 6px
+        }
+
+        .land-sec>p {
+            margin: 0 0 22px;
+            color: var(--mute);
+            font-size: 15px
+        }
+
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px
+        }
+
+        .feat-card {
+            background: var(--surface);
+            border: 2px solid var(--line);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: var(--pop);
+            transition: transform .18s ease, border-color .15s
+        }
+
+        .feat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--mango)
+        }
+
+        .feat-ico {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            border: 2px solid var(--hard);
+            box-shadow: 3px 3px 0 var(--hard);
+            background: var(--mango);
+            margin-bottom: 14px
+        }
+
+        .feat-ico.mint {
+            background: var(--mint)
+        }
+
+        .feat-ico.chili {
+            background: var(--chili)
+        }
+
+        .feat-ico.berry {
+            background: var(--berry)
+        }
+
+        .feat-card b {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 5px
+        }
+
+        .footer-note {
+            margin-top: 50px;
+            padding-top: 22px;
+            border-top: 2px dashed var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--mute);
+        }
+
+        .footer-credit {
+            color: var(--mango);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        /* App Shell */
+        #app {
+            display: grid;
+            grid-template-columns: 238px minmax(0, 1fr) 326px;
+            gap: 18px;
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 16px;
+            min-height: 100vh;
+            align-items: start
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: calc(100vh - 32px);
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            border-radius: 26px;
+            padding: 16px;
+            box-shadow: var(--pop);
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1
+        }
+
+        .nav-btn {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 10px 13px;
+            border: 2px solid transparent;
+            background: transparent;
+            box-shadow: none;
+            color: var(--ink-2);
+            font-size: 14px;
+            gap: 10px
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--surface-2);
+            border-color: var(--line);
+            color: var(--ink);
+            transform: none;
+            box-shadow: none
+        }
+
+        .nav-btn.on {
+            background: var(--mango);
+            color: #1c120d;
+            border-color: var(--hard);
+            box-shadow: var(--pop-sm);
+            font-weight: 800
+        }
+
+        .nav-sep {
+            height: 2px;
+            border-top: 2px dashed var(--line);
+            margin: 6px 4px
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 11px;
+            background: var(--bg-deep);
+            border: 2px solid var(--line);
+            border-radius: 16px
+        }
+
+        .avatar-sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--chili), var(--mango));
+            border: 2px solid var(--hard);
+            color: #1c120d;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 14px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0
+        }
+
+        .nav-user-meta {
+            min-width: 0;
+            flex: 1
+        }
+
+        .nav-user-meta b {
+            display: block;
+            font-size: 13.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .nav-user-meta span {
+            display: block;
+            font-size: 11.5px;
+            color: var(--mint);
+            font-family: var(--font-mono)
+        }
+
+        main {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        /* Genie Chat */
+        #genie {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+            height: calc(100vh - 32px);
+            border-radius: 26px;
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop-lg)
+        }
+
+        .chat-head {
+            padding: 14px 18px;
+            border-bottom: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(90deg, var(--surface-2), var(--surface))
+        }
+
+        .chat-head-left {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .chat-orb {
+            width: 44px;
+            height: 44px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #ff6c33, #ffbe2e);
+            border: 2px solid var(--hard);
+            box-shadow: 3px 3px 0 var(--hard);
+            display: grid;
+            place-items: center;
+            animation: floatGenie 3.6s ease-in-out infinite
+        }
+
+        .chat-orb svg {
+            width: 32px;
+            height: 32px
+        }
+
+        .status-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--mint)
+        }
+
+        .status-line .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--mint);
+            animation: pulseMint 1.9s infinite
+        }
+
+        #log {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: radial-gradient(500px 260px at 88% 0%, rgba(255, 85, 51, .1), transparent 70%), var(--bg-deep)
+        }
+
+        #log>* {
+            flex-shrink: 0
+        }
+
+        .msg-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-width: 85%
+        }
+
+        .msg-wrap.me {
+            align-self: flex-end;
+            align-items: flex-end
+        }
+
+        .msg-wrap.bot {
+            align-self: flex-start;
+            align-items: flex-start
+        }
+
+        .msg {
+            padding: 12px 16px;
+            border-radius: 18px 18px 18px 5px;
+            background: var(--paper);
+            color: var(--paper-ink);
+            border: 2px solid var(--hard);
+            box-shadow: 3px 3px 0 var(--hard);
+            white-space: pre-wrap;
+            line-height: 1.5;
+            font-weight: 500;
+            animation: popIn .22s ease
+        }
+
+        .msg.me {
+            background: var(--chili);
+            color: #fffaf0;
+            border-radius: 18px 18px 5px 18px;
+            font-weight: 600
+        }
+
+        .trace-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-self: flex-start
+        }
+
+        .typing {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 13px 16px;
+            background: var(--surface-2);
+            border: 2px solid var(--hard);
+            border-radius: 16px 16px 16px 4px;
+            box-shadow: 3px 3px 0 var(--hard);
+            align-self: flex-start
+        }
+
+        .typing i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--mango);
+            animation: dotBounce 1.1s infinite
+        }
+
+        .typing i:nth-child(2) {
+            background: var(--chili);
+            animation-delay: .15s
+        }
+
+        .typing i:nth-child(3) {
+            background: var(--mint);
+            animation-delay: .3s
+        }
+
+        .chat-dishes {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px
+        }
+
+        .chat-dishes .food-art {
+            height: 138px
+        }
+
+        .confirm-banner {
+            align-self: flex-start;
+            background: linear-gradient(135deg, #163b2c, #0f291f);
+            border: 2px solid var(--mint);
+            box-shadow: 4px 4px 0 var(--hard);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            max-width: 94%
+        }
+
+        .confirm-banner b {
+            display: block;
+            color: var(--mint);
+            font-size: 14.5px
+        }
+
+        .confirm-banner span {
+            font-size: 12.5px;
+            color: var(--ink-2)
+        }
+
+        .chat-dock {
+            border-top: 2px solid var(--line);
+            background: var(--surface);
+            padding: 12px 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .chip-rail {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 4px;
+            scrollbar-width: none
+        }
+
+        .chip-rail::-webkit-scrollbar {
+            display: none
+        }
+
+        .chip-rail button {
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-size: 12.5px;
+            padding: 6px 12px
+        }
+
+        .composer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-deep);
+            border: 2px solid var(--line);
+            border-radius: 16px;
+            padding: 5px 6px 5px 14px
+        }
+
+        .composer:focus-within {
+            border-color: var(--mango)
+        }
+
+        .composer input {
+            border: 0;
+            background: transparent;
+            box-shadow: none !important;
+            padding: 8px 4px;
+            font-size: 15px
+        }
+
+        #mic.listening {
+            background: var(--chili);
+            border-color: var(--hard);
+            color: #fff;
+            animation: pulseChili 1.1s infinite
+        }
+
+        .composer-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: var(--mute)
+        }
+
+        .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            user-select: none
+        }
+
+        .toggle-label input {
+            width: auto;
+            accent-color: var(--mango);
+            margin: 0
+        }
+
+        /* Big Food & Restaurant Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(242px, 1fr));
+            gap: 16px
+        }
+
+        .dish-card,
+        .rest-card {
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--pop);
+            transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), box-shadow .18s ease, border-color .15s;
+            animation: popIn .28s ease both;
+        }
+
+        .dish-card:hover,
+        .rest-card:hover {
+            transform: translate(-2px, -4px);
+            box-shadow: 7px 9px 0 var(--hard);
+            border-color: var(--mango)
+        }
+
+        .rest-card.closed {
+            opacity: .68
+        }
+
+        .food-art {
+            position: relative;
+            height: 158px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-bottom: 2px solid var(--hard)
+        }
+
+        .rest-card .food-art {
+            height: 166px
+        }
+
+        .food-art::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, .06) 0 10px, transparent 10px 20px),
+                radial-gradient(circle at 50% 54%, rgba(255, 255, 255, .22) 0 38%, rgba(255, 255, 255, .05) 39% 46%, transparent 47%),
+                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, .28), transparent 55%);
+        }
+
+        .plate-ring {
+            position: relative;
+            z-index: 1;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: rgba(255, 246, 229, .18);
+            border: 2px dashed rgba(255, 246, 229, .5);
+            display: grid;
+            place-items: center;
+            box-shadow: inset 0 6px 18px rgba(0, 0, 0, .22);
+            transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        .dish-card:hover .plate-ring,
+        .rest-card:hover .plate-ring {
+            transform: scale(1.08) rotate(-5deg)
+        }
+
+        .food-art .emoji {
+            font-size: 68px;
+            line-height: 1;
+            filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35));
+            user-select: none
+        }
+
+        .steam {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            pointer-events: none;
+            z-index: 1
+        }
+
+        .steam i {
+            width: 6px;
+            height: 18px;
+            border-radius: 999px;
+            border-left: 2.5px solid rgba(255, 248, 236, .55);
+            animation: steamRise 2.2s ease-in-out infinite
+        }
+
+        .steam i:nth-child(2) {
+            animation-delay: .6s;
+            height: 22px
+        }
+
+        .steam i:nth-child(3) {
+            animation-delay: 1.2s;
+            height: 15px
+        }
+
+        .art-tl,
+        .art-tr {
+            position: absolute;
+            z-index: 2;
+            display: flex;
+            gap: 5px;
+            align-items: center
+        }
+
+        .art-tl {
+            top: 10px;
+            left: 10px
+        }
+
+        .art-tr {
+            top: 10px;
+            right: 10px
+        }
+
+        .card-body {
+            padding: 14px 15px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px
+        }
+
+        .card-title-row b {
+            font-size: 15.5px;
+            line-height: 1.22
+        }
+
+        .spice-row {
+            display: inline-flex;
+            gap: 2px;
+            font-size: 12px
+        }
+
+        .spice-row .off {
+            opacity: .2;
+            filter: grayscale(1)
+        }
+
+        .dish-foot {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-top: 2px dashed var(--line)
+        }
+
+        .price {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--mango)
+        }
+
+        /* Page Heroes & Layout */
+        .page-hero {
+            position: relative;
+            border-radius: 26px;
+            padding: 26px 28px 36px;
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop-lg);
+            background: linear-gradient(125deg, #c93818 0%, #ff5533 52%, #ff9f2e 100%);
+            color: #fffaf0;
+            margin-bottom: 16px;
+            overflow: hidden
+        }
+
+        .page-hero.mint {
+            background: linear-gradient(125deg, #0d5a3b 0%, #19a36c 58%, #2ce59b 100%);
+            color: #072116
+        }
+
+        .page-hero.mint p {
+            color: rgba(7, 33, 22, .82)
+        }
+
+        .page-hero.dark {
+            background: linear-gradient(125deg, #2d211d 0%, #4d3228 65%, #7a3b20 100%)
+        }
+
+        .page-hero::after {
+            content: "✦";
+            position: absolute;
+            right: 26px;
+            top: 8px;
+            font-size: 110px;
+            line-height: 1;
+            opacity: .16;
+            transform: rotate(14deg);
+            pointer-events: none
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(23px, 3vw, 32px);
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1
+        }
+
+        .page-hero p {
+            margin: 0;
+            font-size: 14.5px;
+            opacity: .92;
+            max-width: 580px;
+            position: relative;
+            z-index: 1
+        }
+
+        .filter-bar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 125px 155px;
+            gap: 10px;
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop);
+            border-radius: 18px;
+            padding: 10px;
+            margin: -28px 14px 16px;
+            position: relative;
+            z-index: 2
+        }
+
+        .toolbar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 10px 0 12px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 14px 0 18px
+        }
+
+        .kpi {
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop-sm);
+            border-radius: 18px;
+            padding: 14px 16px
+        }
+
+        .kpi span {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--mute);
+            text-transform: uppercase
+        }
+
+        .kpi b {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 24px;
+            color: var(--mango);
+            margin-top: 4px
+        }
+
+        .kpi.mint b {
+            color: var(--mint)
+        }
+
+        /* SafeSwap Side-by-Side Card + Kitchen Safety Card */
+        .swap-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 14px
+        }
+
+        .swap-pair {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+            gap: 12px;
+            align-items: stretch;
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            border-radius: 24px;
+            padding: 16px;
+            box-shadow: var(--pop-lg);
+            animation: popIn .28s ease both
+        }
+
+        .swap-blocked {
+            background: linear-gradient(155deg, rgba(255, 85, 51, .16), var(--bg-deep));
+            border: 2px dashed var(--chili);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .swap-reason {
+            background: rgba(255, 85, 51, .2);
+            border: 1.5px solid var(--chili);
+            color: #ffb3a3;
+            border-radius: 11px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            font-weight: 700
+        }
+
+        .swap-arrow {
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            color: var(--mango);
+            font-weight: 900
+        }
+
+        .swap-safe {
+            background: linear-gradient(155deg, rgba(44, 229, 155, .14), var(--bg-deep));
+            border: 2px solid var(--mint);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .kitchen-card {
+            background: var(--paper);
+            color: var(--paper-ink);
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop);
+            border-radius: 20px;
+            padding: 16px 18px;
+            margin-top: 14px
+        }
+
+        .kitchen-card.compact {
+            padding: 12px 14px;
+            margin-top: 10px;
+            box-shadow: var(--pop-sm)
+        }
+
+        .kitchen-card h4 {
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            margin: 0
+        }
+
+        .kitchen-card ul {
+            margin: 8px 0 10px;
+            padding-left: 18px;
+            font-weight: 600;
+            font-size: 13.5px;
+            line-height: 1.5
+        }
+
+        .lang-bar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 10px 0 6px
+        }
+
+        .lang-bar button {
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 999px;
+            background: #efe4cf;
+            color: #221917;
+            border: 2px solid var(--hard);
+            box-shadow: 2px 2px 0 var(--hard)
+        }
+
+        .lang-bar button.on {
+            background: var(--mango);
+            font-weight: 800
+        }
+
+        /* Orders & Live Real-Time Tracker */
+        .order-card {
+            background: var(--surface);
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop-sm);
+            border-radius: 18px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            margin-bottom: 11px;
+            transition: transform .14s, border-color .14s, box-shadow .14s
+        }
+
+        .order-card:hover {
+            transform: translate(-2px, -2px);
+            border-color: var(--mango);
+            box-shadow: var(--pop)
+        }
+
+        .order-meta {
+            min-width: 0;
+            flex: 1
+        }
+
+        .order-meta-top {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-bottom: 5px
+        }
+
+        .order-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0
+        }
+
+        .live-clock-wrap {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin: 14px 0 12px;
+            padding: 14px;
+            border-radius: 18px;
+            background: var(--bg-deep);
+            border: 2px solid var(--line)
+        }
+
+        .ring-box {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            flex-shrink: 0
+        }
+
+        .ring-box svg {
+            width: 96px;
+            height: 96px;
+            transform: rotate(-90deg)
+        }
+
+        .ring-center {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--mango)
+        }
+
+        .countdown-big {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--mango);
+            line-height: 1.1;
+            margin: 4px 0
+        }
+
+        .road {
+            position: relative;
+            height: 12px;
+            background: var(--surface-3);
+            border: 2px solid var(--hard);
+            border-radius: 999px;
+            margin: 26px 0 10px
+        }
+
+        .road-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--mint), var(--mango), var(--chili));
+            transition: width .8s linear
+        }
+
+        .scooter {
+            position: absolute;
+            top: 50%;
+            font-size: 28px;
+            line-height: 1;
+            transition: left .8s linear;
+            animation: scooterBob .85s ease-in-out infinite;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .4))
+        }
+
+        .tl {
+            display: flex;
+            flex-direction: column;
+            margin-top: 12px
+        }
+
+        .tl-item {
+            display: flex;
+            gap: 14px;
+            position: relative;
+            padding-bottom: 18px;
+            color: var(--mute)
+        }
+
+        .tl-item:last-child {
+            padding-bottom: 0
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: 42px;
+            bottom: 0;
+            width: 3px;
+            background: var(--line);
+            border-radius: 999px
+        }
+
+        .tl-item:last-child::before {
+            display: none
+        }
+
+        .tl-item.done::before {
+            background: var(--mint)
+        }
+
+        .tl-item i {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: var(--bg-deep);
+            border: 2px solid var(--line);
+            display: grid;
+            place-items: center;
+            font-style: normal;
+            font-size: 19px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1
+        }
+
+        .tl-item.done {
+            color: var(--ink)
+        }
+
+        .tl-item.done i {
+            background: var(--mint);
+            border-color: var(--hard);
+            box-shadow: 2px 2px 0 var(--hard)
+        }
+
+        .tl-item.now i {
+            background: var(--mango);
+            border-color: var(--hard);
+            animation: pulseChili 1.3s infinite
+        }
+
+        /* Profile & MCP */
+        .profile-hero-inner {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            z-index: 1
+        }
+
+        .avatar-lg {
+            width: 72px;
+            height: 72px;
+            border-radius: 22px;
+            background: var(--mango);
+            color: #1c120d;
+            border: 3px solid var(--hard);
+            box-shadow: var(--pop-sm);
+            display: grid;
+            place-items: center;
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 900;
+            flex-shrink: 0
+        }
+
+        .budget-display {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--mango)
+        }
+
+        input[type="range"] {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            accent-color: var(--mango);
+            box-shadow: none !important;
+            margin: 10px 0 4px
+        }
+
+        .code-box {
+            background: #120c0a;
+            color: #ffdf8e;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 13px 15px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.55;
+            margin: 8px 0
+        }
+
+        /* Right Rail */
+        aside {
+            position: sticky;
+            top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px
+        }
+
+        .aside-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px
+        }
+
+        .aside-head b {
+            font-family: var(--font-display);
+            font-size: 13px;
+            letter-spacing: -.01em
+        }
+
+        .shield-card {
+            background: linear-gradient(155deg, #163326 0%, var(--surface) 75%);
+            border-color: var(--mint)
+        }
+
+        .shield-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px
+        }
+
+        .cart-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 0;
+            border-bottom: 2px dashed var(--line)
+        }
+
+        .cart-line:last-of-type {
+            border-bottom: 0
+        }
+
+        .cart-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.25
+        }
+
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-deep);
+            border: 2px solid var(--line);
+            border-radius: 999px;
+            padding: 2px;
+            gap: 2px;
+            flex-shrink: 0
+        }
+
+        .qty-box button {
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border-radius: 50%;
+            border: 0;
+            box-shadow: none;
+            background: var(--surface-3);
+            color: var(--ink);
+            font-size: 15px
+        }
+
+        .qty-box button:hover:not(:disabled) {
+            background: var(--mango);
+            color: #1c120d;
+            transform: none
+        }
+
+        .qty-box span {
+            min-width: 19px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 700
+        }
+
+        .budget-meter {
+            margin: 12px 0;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: var(--bg-deep);
+            border: 2px solid var(--line)
+        }
+
+        .budget-bar {
+            height: 8px;
+            border-radius: 999px;
+            background: var(--surface-3);
+            overflow: hidden;
+            margin-top: 6px
+        }
+
+        .budget-bar i {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--mint);
+            transition: width .3s ease
+        }
+
+        .budget-meter.over {
+            border-color: var(--chili)
+        }
+
+        .budget-meter.over .budget-bar i {
+            background: var(--chili)
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 20px 8px;
+            color: var(--mute)
+        }
+
+        .cart-empty .em {
+            font-size: 38px;
+            display: block;
+            margin-bottom: 6px
+        }
+
+        .mini-track {
+            cursor: pointer;
+            border-color: var(--mango)
+        }
+
+        .mini-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin: 10px 0 8px
+        }
+
+        .mini-steps i {
+            height: 8px;
+            border-radius: 999px;
+            background: var(--surface-3);
+            border: 1px solid var(--hard);
+            display: block
+        }
+
+        .mini-steps i.done {
+            background: var(--mint)
+        }
+
+        .mini-steps i.now {
+            background: var(--mango);
+            animation: pulseChili 1.2s infinite
+        }
+
+        /* Modal, Toast, Confetti */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(14, 9, 7, .74);
+            backdrop-filter: blur(5px);
+            display: grid;
+            place-items: center;
+            padding: 18px;
+            z-index: 1000;
+            overflow-y: auto
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 490px;
+            background: var(--surface);
+            border: 2px solid var(--mango);
+            box-shadow: var(--pop-lg);
+            border-radius: 26px;
+            padding: 24px;
+            animation: popIn .22s ease;
+            max-height: 92vh;
+            overflow-y: auto
+        }
+
+        .modal h3 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            margin-bottom: 6px
+        }
+
+        .modal-list {
+            margin: 14px 0;
+            padding: 12px 14px;
+            background: var(--paper);
+            color: var(--paper-ink);
+            border: 2px solid var(--hard);
+            box-shadow: 3px 3px 0 var(--hard);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 200px;
+            overflow-y: auto
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 16px
+        }
+
+        #toasts {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1200;
+            pointer-events: none
+        }
+
+        .toast {
+            background: var(--paper);
+            color: var(--paper-ink);
+            border: 2px solid var(--hard);
+            box-shadow: var(--pop-sm);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            animation: popIn .22s ease;
+            max-width: 90vw
+        }
+
+        .toast.err {
+            background: var(--chili);
+            color: #fff
+        }
+
+        .toast.ok {
+            background: var(--mint);
+            color: #082418
+        }
+
+        .confetti-bit {
+            position: fixed;
+            top: 0;
+            width: 10px;
+            height: 14px;
+            border-radius: 2px;
+            border: 1px solid var(--hard);
+            z-index: 1400;
+            pointer-events: none;
+            animation: confettiFall 1.8s cubic-bezier(.2, .7, .3, 1) forwards
+        }
+
+        @media (max-width: 1140px) {
+            #app {
+                grid-template-columns: 204px minmax(0, 1fr) 290px;
+                gap: 12px
+            }
+        }
+
+        @media (max-width: 960px) {
+            .entry-hero {
+                grid-template-columns: 1fr
+            }
+
+            .auth-card {
+                position: static
+            }
+
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            #app {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 10px;
+                gap: 12px
+            }
+
+            .sidebar {
+                position: static;
+                min-height: auto;
+                padding: 12px;
+                border-radius: 20px
+            }
+
+            .nav-list {
+                flex-direction: row;
+                overflow-x: auto;
+                scrollbar-width: none
+            }
+
+            .nav-list::-webkit-scrollbar {
+                display: none
+            }
+
+            .nav-btn {
+                width: auto;
+                white-space: nowrap;
+                padding: 8px 12px
+            }
+
+            .nav-sep,
+            .nav-user {
+                display: none
+            }
+
+            #genie {
+                height: 74vh
+            }
+
+            aside {
+                position: static
+            }
+
+            .filter-bar {
+                grid-template-columns: 1fr 1fr;
+                margin: -24px 8px 14px
+            }
+
+            .filter-bar> :first-child {
+                grid-column: 1 / -1
+            }
+
+            .swap-pair {
+                grid-template-columns: 1fr
+            }
+
+            .swap-arrow {
+                transform: rotate(90deg);
+                height: 30px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== LANDING + AUTH ========== -->
+    <div id="entry">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="genie-badge" data-genie-logo></span>
+                <span class="brand-txt"><b>TWIGGY</b><span>genie kitchen</span></span>
+            </a>
+            <button class="btn-primary btn-sm" id="jumpAuth">Sign in →</button>
+        </header>
+
+        <div class="marquee-wrap" aria-hidden="true">
+            <div class="marquee-track">
+                <span>★ 120 RESTAURANTS</span><span>★ 3,000 DISHES</span><span>★ SAFESWAP RESCUE</span>
+                <span>★ 5-LANGUAGE KITCHEN CARD</span><span>★ ENGLISH + HINGLISH + VOICE</span><span>★ ₹2,000
+                    DOUBLE-CHECK</span>
+                <span>★ 120 RESTAURANTS</span><span>★ 3,000 DISHES</span><span>★ SAFESWAP RESCUE</span>
+                <span>★ 5-LANGUAGE KITCHEN CARD</span><span>★ ENGLISH + HINGLISH + VOICE</span><span>★ ₹2,000
+                    DOUBLE-CHECK</span>
+            </div>
+        </div>
+
+        <section class="entry-hero">
+            <div>
+                <div class="hero-eyebrow">
+                    <span class="sticker s-mint tilt-l">🛡️ CODE-ENFORCED SAFETY</span>
+                    <span class="hand">no sneaky peanuts ever!</span>
+                </div>
+                <h1 class="hero-title">Crave it.<br>Shout it.<br><span class="hi">Eat safe.</span></h1>
+                <p class="hero-sub">Order from Genie or inside Claude, Cursor &amp; ChatGPT. SafeSwap rescues blocked
+                    cravings, and every order includes a multilingual Kitchen Safety Card in Hindi, Marathi, Tamil,
+                    Kannada &amp; English.</p>
+
+                <div class="demo-win">
+                    <span class="demo-note">live preview!</span>
+                    <div class="demo-head">
+                        <span>PUNE · VEG · NO PEANUTS</span>
+                        <span style="color:var(--mint)">● GUARDRAILS ON</span>
+                    </div>
+                    <div class="demo-stack">
+                        <div class="demo-u">Kuch teekha under ₹300, fast delivery, no peanuts!</div>
+                        <div style="display:flex;flex-wrap:wrap;gap:7px">
+                            <span class="trace-pill ok">✓ search_restaurants</span>
+                            <span class="trace-pill bad">✗ peanut dish blocked</span>
+                            <span class="trace-pill ok">✓ SafeSwap twin ready</span>
+                            <span class="trace-pill ok">✓ preview_order</span>
+                        </div>
+                        <div class="demo-b">
+                            Locked in <b>Kolhapuri Paneer Masala</b> (₹245 · 26 min · 🌶️🌶️🌶️). Peanut-free &amp; veg
+                            verified. Hindi Kitchen Safety Card attached!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section id="auth" class="auth-card" aria-label="Account access">
+                <div class="seg" role="tablist">
+                    <button type="button" data-tab="signup" class="on">Sign up</button>
+                    <button type="button" data-tab="login">Log in</button>
+                    <button type="button" data-tab="eval/token">Guest</button>
+                </div>
+
+                <div id="authFieldsCreds">
+                    <div class="field"><label for="email">Email</label><input id="email" type="email"
+                            placeholder="you@example.com" autocomplete="email"></div>
+                    <div class="field"><label for="password">Password <span id="pwHint">8+ chars</span></label><input
+                            id="password" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+                </div>
+
+                <div id="authFieldsProfile">
+                    <div class="field" id="addressWrap"><label for="address">Delivery spot</label><input id="address"
+                            placeholder="Flat, street, landmark"></div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="city">City</label>
+                            <select id="city">
+                                <option>Pune</option>
+                                <option>Mumbai</option>
+                                <option>Delhi</option>
+                                <option>Bengaluru</option>
+                                <option>Hyderabad</option>
+                                <option>Chennai</option>
+                            </select>
+                        </div>
+                        <div class="field"><label for="budget">Budget ₹</label><input id="budget" type="number"
+                                min="100" max="10000" step="50" value="500"></div>
+                    </div>
+                    <div class="field">
+                        <label for="diet">Diet</label>
+                        <select id="diet">
+                            <option value="veg">Veg</option>
+                            <option value="jain">Jain</option>
+                            <option value="eggetarian">Eggetarian</option>
+                            <option value="nonveg">Non-veg</option>
+                        </select>
+                    </div>
+                    <div class="field"><label for="allergens">Allergies</label><input id="allergens"
+                            placeholder="peanut, dairy, gluten"></div>
+                </div>
+
+                <button type="button" id="authSubmit" class="btn-primary btn-block">Let's eat →</button>
+                <p id="error" role="alert"></p>
+                <p class="mute small" style="text-align:center;margin:8px 0 0;font-family:var(--font-mono)">DEMO MODE ·
+                    SIMULATED ORDERS</p>
+            </section>
+        </section>
+
+        <div class="stats-strip">
+            <div class="stat-card"><b>120</b><span class="mute">Local kitchens</span></div>
+            <div class="stat-card"><b>3,000</b><span class="mute">Curated dishes</span></div>
+            <div class="stat-card"><b>5</b><span class="mute">Safety card langs</span></div>
+            <div class="stat-card"><b>8</b><span class="mute">AI ordering tools</span></div>
+        </div>
+
+        <section class="land-sec">
+            <h2>Guardrails that don't blink</h2>
+            <p>Enforced in Python backend code — never left to LLM vibes.</p>
+            <div class="feat-grid">
+                <div class="feat-card">
+                    <div class="feat-ico mint">🔁</div><b>SafeSwap rescue</b>
+                    <div class="mute">Blocked cravings turn into 1-tap safe twins with match scores and exact violation
+                        reasons.</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-ico">🧾</div><b>5-language safety card</b>
+                    <div class="mute">Auto-generates allergy &amp; Jain instructions in English, Hindi, Marathi, Tamil
+                        &amp; Kannada.</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-ico chili">🧱</div><b>Injection firewall</b>
+                    <div class="mute">Hidden instructions inside restaurant descriptions never reach the AI model.</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-ico berry">🔑</div><b>Single-use order lock</b>
+                    <div class="mute">Atomic confirmation IDs expire in 10 min; carts above ₹2,000 require a second
+                        check.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-note">
+            <span>TWIGGY GENIE</span>
+            <span class="footer-credit">Made with ♥ by Hitesh Patil</span>
+        </footer>
+    </div>
+
+    <!-- ========== MAIN APP ========== -->
+    <div id="app" hidden>
+        <nav class="sidebar" aria-label="Primary navigation">
+            <div class="brand" style="padding:2px 2px 10px">
+                <span class="genie-badge" data-genie-logo></span>
+                <span class="brand-txt"><b>TWIGGY</b><span>genie kitchen</span></span>
+            </div>
+
+            <div class="nav-list">
+                <button class="nav-btn" data-v="genie">💬 Genie Chat</button>
+                <button class="nav-btn" data-v="explore">🧭 Explore</button>
+                <button class="nav-btn" data-v="safeswap">🔁 SafeSwap</button>
+                <button class="nav-btn" data-v="week">🗓️ Week Plan</button>
+                <button class="nav-btn" data-v="orders">📦 Orders</button>
+                <button class="nav-btn" data-v="profile">🛡️ Profile</button>
+                <div class="nav-sep"></div>
+                <button class="nav-btn" data-v="mcp">🔌 Connect AI</button>
+                <button class="nav-btn" id="out">↩ Log out</button>
+            </div>
+
+            <div class="nav-user">
+                <div class="avatar-sm" id="navAvatar">G</div>
+                <div class="nav-user-meta">
+                    <b id="navName">Guest</b>
+                    <span id="navCity">Pune</span>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <section id="genie" class="card">
+                <div class="chat-head">
+                    <div class="chat-head-left">
+                        <div class="chat-orb" data-genie-logo></div>
+                        <div>
+                            <b class="disp" style="font-size:14px">GENIE</b>
+                            <div class="status-line"><span class="dot"></span><span id="chatMeta">Guardrails
+                                    active</span></div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <span class="sticker s-mint" id="chatDietBadge">VEG</span>
+                        <button type="button" class="btn-ghost btn-sm" id="sfxBtn"
+                            title="Toggle sound effects">🔊</button>
+                        <button type="button" class="btn-ghost btn-sm" id="clearChat">Clear</button>
+                    </div>
+                </div>
+
+                <div id="log" aria-live="polite"></div>
+
+                <div class="chat-dock">
+                    <div class="chip-rail">
+                        <button type="button" class="chip pill">Something spicy under ₹300</button>
+                        <button type="button" class="chip pill">Kuch teekha khila do</button>
+                        <button type="button" class="chip pill">Arrives under 30 min</button>
+                        <button type="button" class="chip pill">Top-rated dinner</button>
+                        <button type="button" class="pill" id="usual">⭐ My usual</button>
+                    </div>
+
+                    <div class="composer">
+                        <input id="text"
+                            placeholder="Tell Genie what you're craving… ('make it two', 'swap for less spicy')">
+                        <button type="button" id="mic" class="btn-sm" aria-label="Speak" title="Voice input">🎤</button>
+                        <button type="button" id="send" class="btn-primary btn-sm">Send →</button>
+                    </div>
+
+                    <div class="composer-meta">
+                        <label class="toggle-label"><input id="speak" type="checkbox"> Read aloud</label>
+                        <span class="hand" style="font-size:18px;color:var(--mango)">only ordered when u say yes!</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page" hidden></section>
+        </main>
+
+        <aside>
+            <div class="card shield-card">
+                <div class="aside-head"><b>🛡️ SHIELD</b><span class="sticker s-mint">ON</span></div>
+                <div id="shield"></div>
+            </div>
+
+            <div class="card">
+                <div class="aside-head"><b>🛒 CART</b><span class="sticker s-paper" id="cartCount">0</span></div>
+                <div id="cart"></div>
+            </div>
+
+            <div class="card mini-track" id="track" hidden>
+                <div class="aside-head"><b>🛵 LIVE</b><span class="sticker s-mango" id="trackBadge">PLACED</span></div>
+                <div id="steps"></div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toasts" aria-live="polite"></div>
+
+    <script>
+        /* Custom smiling Genie Spirit + Magic Food Lamp SVG logo */
+        const GENIE_SVG = `
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 9c0-2 2-3 2-5M33 8c0-2 2-3 2-5M41 11c0-1.6 1.6-2.4 1.6-4" stroke="#FFF6E5" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M32 13c-9.5 0-16 6.2-16 14.5 0 6.8 4.4 11 9.5 13 1.2.5 2 1.7 2 3v1.5h9v-1.5c0-1.3.8-2.5 2-3 5.1-2 9.5-6.2 9.5-13C48 19.2 41.5 13 32 13Z" fill="#FFF6E5" stroke="#100A08" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M23 27c1-2.5 4.2-2.5 5.2 0M35.8 27c1-2.5 4.2-2.5 5.2 0" stroke="#100A08" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M26.5 33.5c2.2 3 8.8 3 11 0" stroke="#FF5533" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="20.5" cy="31" r="2.6" fill="#FF77AA"/>
+        <circle cx="43.5" cy="31" r="2.6" fill="#FF77AA"/>
+        <path d="M18 46h28l-3.5 9.5a3 3 0 0 1-2.8 2H24.3a3 3 0 0 1-2.8-2L18 46Z" fill="#FFC233" stroke="#100A08" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M46 47.5c4.5 0 8-2.5 9.5-5.5" stroke="#100A08" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="55.5" cy="41.5" r="2.6" fill="#2CE59B" stroke="#100A08" stroke-width="2"/>
+        <path d="M11 22l1.6-3.8L16.5 16.5l-3.9-1.6L11 11l-1.6 3.9-3.9 1.6 3.9 1.7L11 22Z" fill="#2CE59B" stroke="#100A08" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>`;
+        document.querySelectorAll("[data-genie-logo]").forEach(n => n.innerHTML = GENIE_SVG);
+
+        const $ = id => document.getElementById(id);
+        const CITIES = ["Pune", "Mumbai", "Delhi", "Bengaluru", "Hyderabad", "Chennai"];
+        const ALLERGENS = ["peanut", "tree_nut", "dairy", "egg", "gluten", "soy", "shellfish"];
+        const DIETS = [["veg", "Veg"], ["jain", "Jain"], ["eggetarian", "Eggetarian"], ["nonveg", "Non-veg"]];
+        const STATES = [
+            ["PLACED", "Order placed", "📋"],
+            ["ACCEPTED", "Kitchen accepted", "🔥"],
+            ["PREPARING", "Cooking now", "👨‍🍳"],
+            ["OUT_FOR_DELIVERY", "Riding to you", "🛵"],
+            ["DELIVERED", "Delivered!", "🎉"],
+        ];
+
+        /* Synthesized Kitchen Sound Effects (zero external files) */
+        const SFX = (() => {
+            let ctx = null, muted = localStorage.twiggy_mute === "1";
+            function ac() {
+                if (muted) return null;
+                if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (ctx.state === "suspended") ctx.resume().catch(() => { });
+                return ctx;
+            }
+            function tone(freq, dur = 0.1, type = "triangle", vol = 0.11, delay = 0, slideTo = null) {
+                const c = ac(); if (!c) return;
+                const t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+                o.type = type; o.frequency.setValueAtTime(freq, t);
+                if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+            }
+            return {
+                isMuted: () => muted,
+                toggle() { muted = !muted; localStorage.twiggy_mute = muted ? "1" : "0"; if (!muted) this.pop(); return muted; },
+                pop: () => tone(440, 0.09, "sine", 0.11, 0, 720),
+                swap: () => { tone(392, 0.08, "triangle", 0.1, 0, 523); tone(523, 0.12, "triangle", 0.11, 0.07, 784); },
+                send: () => tone(520, 0.07, "triangle", 0.09, 0, 740),
+                tick: () => tone(860, 0.03, "square", 0.03),
+                error: () => tone(220, 0.15, "sawtooth", 0.08, 0, 145),
+                placed: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.17, "triangle", 0.11, i * 0.08)),
+                doorbell: () => { tone(784, 0.28, "sine", 0.14, 0); tone(587, 0.42, "sine", 0.14, 0.22); },
+            };
+        })();
+
+        let token = sessionStorage.token || "";
+        let busy = false;
+        let meProfile = null;
+        let trackPollTimer = null;
+        let trackTickTimer = null;
+        let liveOrderSnapshot = null;
+        let lastTickSec = -1;
+        let authMode = "signup";
+
+        function el(tag, cls = "", ...kids) {
+            const e = document.createElement(tag);
+            if (cls) e.className = cls;
+            kids.flat().forEach(k => { if (k !== null && k !== undefined && k !== false) e.append(k); });
+            return e;
+        }
+
+        function btn(text, fn, cls = "btn-primary") {
+            const b = el("button", cls, text);
+            b.type = "button";
+            b.onclick = ev => { ev.stopPropagation(); Promise.resolve(fn(b)).catch(fail); };
+            return b;
+        }
+
+        function toast(msg, kind = "") {
+            if (kind === "err") SFX.error();
+            const t = el("div", "toast " + kind, (kind === "err" ? "⚠️ " : kind === "ok" ? "✨ " : "") + msg);
+            $("toasts").append(t);
+            setTimeout(() => { t.style.opacity = "0"; t.style.transition = "opacity .25s"; setTimeout(() => t.remove(), 260); }, 3200);
+        }
+
+        function confettiBurst() {
+            const colors = ["#ffc233", "#ff5533", "#2ce59b", "#ff77aa", "#fff6e5"];
+            for (let i = 0; i < 34; i++) {
+                const bit = document.createElement("div");
+                bit.className = "confetti-bit";
+                bit.style.left = Math.random() * 100 + "vw";
+                bit.style.background = colors[i % colors.length];
+                bit.style.animationDelay = Math.random() * 0.4 + "s";
+                bit.style.animationDuration = (1.3 + Math.random() * 0.9) + "s";
+                document.body.append(bit);
+                setTimeout(() => bit.remove(), 2500);
+            }
+        }
+
+        function fail(e) {
+            const msg = e?.message || "Something went wrong";
+            if ($("app").hidden) { SFX.error(); $("error").textContent = msg; }
+            else toast(msg, "err");
+        }
+
+        function showModal({ title, subtitle = "", bodyNode = null, confirmText = "Confirm", cancelText = "Cancel", confirmClass = "btn-primary" }) {
+            return new Promise(resolve => {
+                const done = val => { backdrop.remove(); resolve(val); };
+                const backdrop = el("div", "modal-backdrop",
+                    el("div", "modal",
+                        el("h3", "", title),
+                        subtitle ? el("p", "mute", subtitle) : null,
+                        bodyNode,
+                        el("div", "modal-actions",
+                            btn(cancelText, () => done(false), "btn-ghost"),
+                            btn(confirmText, () => done(true), confirmClass)
+                        )
+                    )
+                );
+                backdrop.onclick = ev => { if (ev.target === backdrop) done(false); };
+                $("modalRoot").append(backdrop);
+            });
+        }
+
+        /* API & SSE */
+        const call = (p, method = "GET", body) =>
+            fetch("/api/" + p, {
+                method,
+                headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+                body: body !== undefined ? JSON.stringify(body) : undefined,
+            });
+
+        async function api(p, m = "GET", b) {
+            const r = await call(p, m, b);
+            let d = {};
+            try { d = await r.json(); } catch { }
+            if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Please check your details");
+            return d;
+        }
+
+        async function events(res, on) {
+            if (!res.ok) throw new Error("Stream failed: " + res.status);
+            const rd = res.body.pipeThrough(new TextDecoderStream()).getReader();
+            let buf = "";
+            for (; ;) {
+                const { value, done } = await rd.read();
+                if (done) break;
+                buf += value.replaceAll("\r\n", "\n");
+                const parts = buf.split("\n\n");
+                buf = parts.pop();
+                for (const p of parts) {
+                    const line = p.split("\n").find(l => l.startsWith("data:"));
+                    if (!line) continue;
+                    try { on(JSON.parse(line.slice(5).trim())); } catch { }
+                }
+            }
+        }
+
+        /* Multilingual Kitchen Safety Card Widget */
+        async function buildKitchenCard(initialLang = localStorage.kitchen_lang || "hi", compact = false) {
+            const holder = el("div", "kitchen-card" + (compact ? " compact" : ""), el("div", "mute small", "Loading Kitchen Safety Card…"));
+            async function load(code) {
+                localStorage.kitchen_lang = code;
+                const c = await api("safety-card?lang=" + encodeURIComponent(code));
+                const langBar = el("div", "lang-bar", ...c.langs.map(l => btn(l.name, () => load(l.code), l.code === c.lang ? "on" : "")));
+                holder.replaceChildren(
+                    el("div", "row", el("h4", "", "🧾 " + c.title), el("span", "sticker s-mint", c.diet.toUpperCase())),
+                    langBar,
+                    el("ul", "", ...c.lines.map(ln => el("li", "", ln))),
+                    el("div", "row",
+                        compact ? el("span", "small", "Share with kitchen/rider") : el("span", "small", c.footer),
+                        el("div", "",
+                            btn("📋 Copy", async () => { await navigator.clipboard.writeText(c.copy_text); SFX.pop(); toast("Kitchen note copied!", "ok"); }, "btn-primary btn-sm"),
+                            btn("🔊 Speak", () => {
+                                if (!window.speechSynthesis) return toast("Speech not supported", "err");
+                                speechSynthesis.cancel();
+                                const u = new SpeechSynthesisUtterance(c.lines.join(" "));
+                                u.lang = c.speech_lang;
+                                speechSynthesis.speak(u);
+                            }, "btn-sm")
+                        )
+                    )
+                );
+            }
+            load(initialLang).catch(() => holder.replaceChildren(el("div", "small", "Kitchen Safety Card unavailable (update api.py first).")));
+            return holder;
+        }
+
+        /* Big Food Visuals */
+        function foodTheme(text) {
+            const n = (text || "").toLowerCase();
+            const map = [
+                [["biryani", "pulao", "rice"], "🍛", ["#e58e09", "#9e3a10"], true],
+                [["dosa", "idli", "uttapam", "south", "sambar"], "🥞", ["#149464", "#083e2b"], true],
+                [["noodle", "hakka", "ramen", "chow", "chinese", "momo", "manchurian"], "🍜", ["#e13a25", "#7a1414"], true],
+                [["paneer", "tikka", "masala", "curry", "dal", "north", "korma", "butter"], "🧀", ["#ef6c21", "#8c2c0e"], true],
+                [["chicken", "mutton", "kebab", "tandoor", "grill"], "🍗", ["#d94e1f", "#6e210a"], true],
+                [["prawn", "shrimp", "seafood", "crab"], "🦐", ["#0284c7", "#0c4a6e"], true],
+                [["fish"], "🐟", ["#0369a1", "#1e3a8a"], true],
+                [["dessert", "cake", "ice", "sweet", "gulab", "brownie", "halwa"], "🍨", ["#db2777", "#6f153a"], false],
+                [["salad", "healthy", "bowl", "quinoa"], "🥗", ["#22a052", "#124d29"], false],
+                [["chaat", "street", "taco", "roll", "wrap", "samosa"], "🌮", ["#d49108", "#78430b"], true],
+                [["pav", "burger", "pizza", "sandwich"], "🍔", ["#e11d48", "#7f112c"], true],
+                [["coffee", "chai", "tea", "shake", "lassi"], "🧋", ["#9c5015", "#471f07"], true],
+            ];
+            const hit = map.find(([keys]) => keys.some(k => n.includes(k)));
+            if (hit) return { emoji: hit[1], c1: hit[2][0], c2: hit[2][1], hot: hit[3] };
+            const h = [...n].reduce((s, c) => s + c.charCodeAt(0), 0) * 41 % 360;
+            return { emoji: "🍲", c1: `hsl(${h} 72% 46%)`, c2: `hsl(${(h + 30) % 360} 72% 28%)`, hot: true };
+        }
+
+        function vegMark(type) {
+            const t = (type || "veg").toLowerCase();
+            const cls = t.includes("jain") ? "jain" : t.includes("egg") ? "egg" : t.includes("non") ? "nonveg" : "";
+            const m = el("span", "veg-mark " + cls, el("i", "")); m.title = t; return m;
+        }
+
+        function spiceDots(level = 0) {
+            const lv = Math.max(0, Math.min(5, +level || 0));
+            if (!lv) return null;
+            const r = el("span", "spice-row"); r.title = `Spice ${lv}/5`;
+            for (let i = 1; i <= 3; i++) {
+                const on = (lv <= 1 && i === 1) || (lv >= 2 && lv <= 3 && i <= 2) || (lv >= 4 && i <= 3);
+                r.append(el("span", on ? "" : "off", "🌶️"));
+            }
+            return r;
+        }
+
+        function artBox(label, { tl = [], tr = [] } = {}) {
+            const { emoji, c1, c2, hot } = foodTheme(label);
+            const box = el("div", "food-art",
+                hot ? el("div", "steam", el("i", ""), el("i", ""), el("i", "")) : null,
+                el("div", "plate-ring", el("span", "emoji", emoji))
+            );
+            box.style.background = `linear-gradient(140deg, ${c1}, ${c2})`;
+            if (tl.length) box.append(el("div", "art-tl", ...tl));
+            if (tr.length) box.append(el("div", "art-tr", ...tr));
+            return box;
+        }
+
+        function dishCard(x, dayLabel = "") {
+            const qty = x.qty || 1;
+            const algs = (x.allergens || []).filter(Boolean);
+            return el("div", "dish-card",
+                artBox(x.name, {
+                    tl: dayLabel ? [el("span", "sticker s-mango tilt-l", dayLabel)] : (x.rating ? [el("span", "sticker s-paper", "★ " + x.rating)] : []),
+                    tr: [el("span", "sticker s-dark", `${x.eta_minutes}m`)],
+                }),
+                el("div", "card-body",
+                    el("div", "card-title-row", vegMark(x.veg_type), el("b", "", x.name)),
+                    el("div", "mute small", x.restaurant || ""),
+                    el("div", "row",
+                        spiceDots(x.spice_level) || el("span", "mute small", x.veg_type || ""),
+                        algs.length ? el("span", "sticker s-chili", "⚠ " + algs.join(", ")) : el("span", "sticker s-mint", "SAFE")
+                    ),
+                    el("div", "dish-foot",
+                        el("span", "price", `₹${x.price}`),
+                        btn(qty > 1 ? `Add ${qty}` : "+ Add", async b => {
+                            b.disabled = true;
+                            try {
+                                showCart(await api("cart", "PUT", { dish_id: x.dish_id, quantity: qty }));
+                                SFX.pop();
+                                toast(`Added ${x.name}!`, "ok");
+                            } finally { b.disabled = false; }
+                        }, "btn-primary btn-sm")
+                    )
+                )
+            );
+        }
+
+        const grid = nodes => el("div", "grid", ...nodes);
+
+        /* Cart & Checkout (with Kitchen Safety Card preview!) */
+        function showCart(c) {
+            const items = c?.items || [];
+            const total = c?.total || 0;
+            const count = items.reduce((s, i) => s + i.qty, 0);
+            $("cartCount").textContent = count;
+
+            if (!items.length) {
+                $("cart").replaceChildren(el("div", "cart-empty", el("span", "em", "🥡"), el("b", "", "Nothing cooking yet"), el("div", "small", "Ask Genie or browse Explore.")));
+                return;
+            }
+
+            const budget = meProfile?.budget || 500;
+            const pct = Math.min(100, Math.round((total / Math.max(1, budget)) * 100));
+            const over = c.over_budget || total > budget;
+            const bar = el("i", ""); bar.style.width = pct + "%";
+
+            $("cart").replaceChildren(
+                ...items.map(i => el("div", "cart-line",
+                    el("div", "", el("div", "cart-name", i.name), el("div", "mute small mono", `₹${i.line_total}`)),
+                    el("div", "qty-box",
+                        btn("−", () => api("cart", "PUT", { dish_id: i.dish_id, quantity: i.qty - 1 }).then(c2 => { SFX.pop(); showCart(c2); }), ""),
+                        el("span", "", String(i.qty)),
+                        btn("+", () => api("cart", "PUT", { dish_id: i.dish_id, quantity: i.qty + 1 }).then(c2 => { SFX.pop(); showCart(c2); }), "")
+                    )
+                )),
+                el("div", "budget-meter" + (over ? " over" : ""),
+                    el("div", "row small", el("span", "", over ? "⚠ Over budget" : "Under budget"), el("b", "mono", `₹${total}/${budget}`)),
+                    el("div", "budget-bar", bar)
+                ),
+                total > 2000 ? el("div", "sticker s-chili", "₹2,000+ DOUBLE-CHECK") : null,
+                btn(`Checkout · ₹${total} →`, () => checkout(), "btn-primary btn-block")
+            );
+        }
+
+        async function checkout(ack) {
+            const p = await api("orders/preview" + (ack ? "?acknowledged_total=" + ack : ""), "POST");
+            if (!p.confirmation_id) {
+                const okLarge = await showModal({
+                    title: "Big order check!",
+                    subtitle: `Your total is ₹${p.total} (above ₹2,000). Confirm you want to proceed to final preview.`,
+                    confirmText: `Continue · ₹${p.total}`,
+                    confirmClass: "btn-hot",
+                });
+                if (okLarge) await checkout(p.total);
+                return;
+            }
+
+            const kcSlot = el("div", "");
+            const listNode = el("div", "",
+                el("div", "modal-list",
+                    ...p.items.map(i => el("div", "row small", el("span", "", `${i.qty}× ${i.name}`), el("b", "mono", `₹${i.line_total}`))),
+                    el("div", "row", el("b", "", "TOTAL"), el("b", "mono", `₹${p.total}`))
+                ),
+                el("span", "sticker s-mint mono", `LOCK: ${p.confirmation_id}`),
+                kcSlot
+            );
+            buildKitchenCard(undefined, true).then(n => kcSlot.replaceChildren(n)).catch(() => { });
+
+            const confirmed = await showModal({
+                title: "Fire the kitchen?",
+                subtitle: "Single-use confirmation ID locked for 10 min.",
+                bodyNode: listNode,
+                confirmText: `Place order · ₹${p.total}`,
+                confirmClass: "btn-safe",
+            });
+            if (!confirmed) return;
+
+            const o = await api("orders?confirmation_id=" + encodeURIComponent(p.confirmation_id), "POST");
+            showCart({ items: [], total: 0 });
+            SFX.placed();
+            confettiBurst();
+            toast(`Order #${o.order_id} is live!`, "ok");
+            openOrder(o.order_id);
+        }
+
+        /* Real-Time 1-Second Live Countdown + Ring + Scooter Track */
+        function stopTrackTimers() {
+            clearInterval(trackPollTimer);
+            clearInterval(trackTickTimer);
+            lastTickSec = -1;
+        }
+
+        function updateMiniTrack(id, status) {
+            $("track").hidden = false;
+            $("track").onclick = () => openOrder(id);
+            const idx = STATES.findIndex(s => s[0] === status);
+            $("trackBadge").textContent = (status || "PLACED").replaceAll("_", " ");
+            $("trackBadge").className = "sticker " + (status === "CANCELLED" ? "s-chili" : status === "DELIVERED" ? "s-mint" : "s-mango");
+            $("steps").replaceChildren(
+                el("div", "row small", el("b", "mono", `#${id}`), el("span", "hand", "tap to watch →")),
+                el("div", "mini-steps", ...STATES.map((s, n) => el("i", status === "CANCELLED" ? "" : (n < idx || status === "DELIVERED" ? "done" : n === idx ? "now" : "")))),
+                el("div", "mute small", idx >= 0 ? STATES[idx][1] : (status === "CANCELLED" ? "Cancelled" : status))
+            );
+        }
+
+        async function watchOrderSSE(id) {
+            updateMiniTrack(id, "PLACED");
+            try {
+                await events(await call(`orders/${id}/events`), o => {
+                    updateMiniTrack(id, o.status);
+                    if (o.status === "DELIVERED") { SFX.doorbell(); confettiBurst(); }
+                });
+            } catch { }
+        }
+
+        function renderLiveClockTick(box, o) {
+            const totalDur = Math.max(1, 4 * o.step);
+            const elapsed = Math.max(0, Date.now() / 1000 - o.at);
+            const left = Math.max(0, Math.ceil(totalDur - elapsed));
+            const pct = Math.min(100, Math.max(4, (elapsed / totalDur) * 100));
+
+            if (left > 0 && left <= 5 && left !== lastTickSec) { lastTickSec = left; SFX.tick(); }
+
+            const leftEl = box.querySelector("#liveLeft");
+            const ringEl = box.querySelector("#liveRingArc");
+            const ringTxt = box.querySelector("#liveRingTxt");
+            const roadFill = box.querySelector("#liveRoadFill");
+            const scooter = box.querySelector("#liveScooter");
+
+            const fmt = left >= 60 ? `${Math.floor(left / 60)}m ${String(left % 60).padStart(2, "0")}s` : `${left}s`;
+            if (leftEl) leftEl.textContent = fmt + " to go";
+            if (ringTxt) ringTxt.textContent = left > 0 ? `${left}s` : "0s";
+            if (ringEl) ringEl.style.strokeDashoffset = String(251.2 * (1 - pct / 100));
+            if (roadFill) roadFill.style.width = pct + "%";
+            if (scooter) scooter.style.left = Math.min(96, pct) + "%";
+        }
+
+        async function openOrder(id) {
+            stopTrackTimers();
+            await view("");
+            const box = $("page").firstChild;
+            let prevStatus = null;
+            const kcNode = await buildKitchenCard();
+
+            const draw = async () => {
+                if (!box.isConnected) return stopTrackTimers();
+                const o = await api(`orders/${id}/detail`);
+                liveOrderSnapshot = o;
+                updateMiniTrack(o.id, o.status);
+
+                if (prevStatus && prevStatus !== "DELIVERED" && o.status === "DELIVERED") {
+                    confettiBurst();
+                    SFX.doorbell();
+                }
+                prevStatus = o.status;
+
+                const i = STATES.findIndex(s => s[0] === o.status);
+                const time = n => new Date((o.at + n * o.step) * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+                const clockBlock = (i >= 0 && i < 4) ? (() => {
+                    const wrap = el("div", "");
+                    const svgWrap = document.createElement("div");
+                    svgWrap.className = "ring-box";
+                    svgWrap.innerHTML = `<svg viewBox="0 0 96 96">
+            <circle cx="48" cy="48" r="40" fill="none" stroke="#382b27" stroke-width="9"/>
+            <circle id="liveRingArc" cx="48" cy="48" r="40" fill="none" stroke="#ffc233" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="200" style="transition:stroke-dashoffset .85s linear"/>
+          </svg><div class="ring-center" id="liveRingTxt">--s</div>`;
+                    const leftDiv = el("div", "countdown-big", ""); leftDiv.id = "liveLeft";
+                    wrap.append(
+                        el("div", "live-clock-wrap",
+                            svgWrap,
+                            el("div", "",
+                                el("div", "sticker s-mango", "⏱ REAL-TIME CLOCK"),
+                                leftDiv,
+                                el("div", "mute small", `Real ETA ${o.eta}m (${o.prep}m prep + ${o.eta - o.prep}m ride) · demo runs faster`)
+                            )
+                        ),
+                        el("div", "road",
+                            Object.assign(el("div", "road-fill"), { id: "liveRoadFill" }),
+                            Object.assign(el("div", "scooter", "🛵"), { id: "liveScooter" })
+                        )
+                    );
+                    return wrap;
+                })() : null;
+
+                box.replaceChildren(
+                    el("div", "page-hero " + (o.status === "DELIVERED" ? "mint" : o.status === "CANCELLED" ? "dark" : ""),
+                        el("h1", "", o.status === "CANCELLED" ? "Order cancelled" : o.status === "DELIVERED" ? "Delivered! Dig in 🎉" : "Kitchen is fired up!"),
+                        el("p", "", `Order #${o.id} · ${o.restaurant} · updates live every second.`)
+                    ),
+                    el("div", "split",
+                        el("div", "card",
+                            el("div", "row",
+                                el("h3", "disp", o.restaurant),
+                                el("span", "sticker " + (o.status === "CANCELLED" ? "s-chili" : o.status === "DELIVERED" ? "s-mint" : "s-mango"), o.status.replaceAll("_", " "))
+                            ),
+                            el("div", "mute small mono", `#${o.id} · ${new Date(o.at * 1000).toLocaleString()}`),
+                            clockBlock,
+                            el("div", "modal-list",
+                                ...o.items.map(x => el("div", "row small", el("span", "", `${x.qty}× ${x.name}`), el("b", "mono", `₹${x.price}`))),
+                                el("div", "row", el("b", "", "TOTAL"), el("b", "mono", `₹${o.total}`))
+                            ),
+                            el("div", "mute small", "📍 " + o.address),
+                            ...(i === 0 || i === 1 ? [el("div", "", btn("Cancel order", async () => {
+                                const ok = await showModal({ title: "Cancel this order?", subtitle: "Still cancellable before cooking starts.", confirmText: "Cancel order", confirmClass: "btn-danger" });
+                                if (!ok) return;
+                                await api(`orders/${id}/cancel`, "POST");
+                                toast("Order cancelled", "ok");
+                                await draw();
+                            }, "btn-danger btn-sm"))] : [])
+                        ),
+                        el("div", "card",
+                            el("h3", "disp", "LIVE STEPS"),
+                            el("div", "tl",
+                                ...STATES.map((s, n) =>
+                                    el("div", "tl-item" + (n <= i ? " done" : "") + (n === i && i < 4 ? " now" : ""),
+                                        el("i", "", s[2]),
+                                        el("div", "", el("b", "", s[1]), el("div", "mute small mono", n <= i ? time(n) : "WAITING"))
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                    kcNode,
+                    el("div", "", btn("← All orders", () => view("orders"), "btn-ghost"))
+                );
+
+                renderLiveClockTick(box, o);
+                if (i < 0 || i === 4) stopTrackTimers();
+            };
+
+            await draw();
+            trackPollTimer = setInterval(() => draw().catch(() => { }), 3000);
+            trackTickTimer = setInterval(() => {
+                if (!box.isConnected || !liveOrderSnapshot) return stopTrackTimers();
+                renderLiveClockTick(box, liveOrderSnapshot);
+            }, 1000);
+        }
+
+        /* Genie Chat */
+        const chatScroll = () => { $("log").scrollTop = $("log").scrollHeight; };
+        function say(text, who = "bot") {
+            const wrap = el("div", "msg-wrap " + who, el("div", "msg" + (who === "me" ? " me" : ""), (text || "").replaceAll("**", "")));
+            $("log").append(wrap);
+            chatScroll();
+            return wrap;
+        }
+
+        async function send(text) {
+            const clean = (text || "").trim();
+            if (!clean || busy) return;
+            busy = true; $("send").disabled = true; $("text").value = "";
+            SFX.send();
+            say(clean, "me");
+
+            const typing = el("div", "typing", el("i", ""), el("i", ""), el("i", ""));
+            $("log").append(typing);
+            chatScroll();
+
+            let traceRow = null, found = [];
+            try {
+                await events(await call("chat/stream", "POST", { text: clean }), e => {
+                    if (e.tool) {
+                        if (!traceRow) { traceRow = el("div", "trace-row"); $("log").insertBefore(traceRow, typing); }
+                        traceRow.append(el("span", "trace-pill " + (e.ok ? "ok" : "bad"), (e.ok ? "✓ " : "✗ ") + e.tool));
+                        if (e.dishes && e.dishes.length) found = e.dishes;
+                        chatScroll(); return;
+                    }
+                    const r = e.done || {};
+                    typing.remove();
+                    if (found.length && !r.awaiting_yes) $("log").append(el("div", "chat-dishes", ...found.slice(0, 6).map(x => dishCard(x))));
+                    say(r.reply || "Done!", "bot");
+                    if (r.cart) showCart(r.cart);
+                    if (r.awaiting_yes) {
+                        const box = el("div", "confirm-banner",
+                            el("div", "", el("b", "", "Ready to fire this order?"), el("span", "", "Wait-for-yes gate active — tap or reply yes.")),
+                            btn("✅ Yes, place it!", () => { if (!busy) { box.remove(); send("yes"); } }, "btn-safe btn-sm")
+                        );
+                        $("log").append(box);
+                    }
+                    if ($("speak").checked && r.reply && window.speechSynthesis) {
+                        speechSynthesis.cancel();
+                        speechSynthesis.speak(new SpeechSynthesisUtterance(r.reply.replaceAll("**", "")));
+                    }
+                    const placed = (r.reply || "").match(/^Order\s+#?(\d+)\s+is/i);
+                    if (placed) { SFX.placed(); confettiBurst(); watchOrderSSE(placed[1]); }
+                    shield().catch(() => { });
+                    chatScroll();
+                });
+            } catch (e) {
+                typing.remove();
+                SFX.error();
+                say("Oops — " + e.message, "bot");
+            } finally {
+                typing.remove(); busy = false; $("send").disabled = false; $("text").focus();
+            }
+        }
+
+        function greeting() {
+            const h = new Date().getHours();
+            const part = h < 12 ? "Morning!" : h < 17 ? "Afternoon!" : h < 22 ? "Evening!" : "Midnight snack time!";
+            return `${part} What are we craving? Try English or Hinglish — I only place the order when you say yes.`;
+        }
+
+        /* Views */
+        const pages = {
+            async explore(box) {
+                const [all, me] = await Promise.all([api("restaurants"), api("profile")]);
+                const q = el("input", ""), max = el("input", ""), sort = el("select", ""), closed = el("input", "");
+                q.placeholder = "Search dishes, biryani, dosa, kitchen…";
+                max.placeholder = "Max ₹"; max.type = "number"; closed.type = "checkbox";
+                ["Top rated", "Fastest", "Cheapest"].forEach(t => sort.append(el("option", "", t)));
+
+                let cuisine = "All";
+                const chips = el("div", "chip-rail",
+                    ...["All", ...new Set(all.map(r => r.cuisine))].map(c => btn(c, b => {
+                        cuisine = c;
+                        chips.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+                        draw();
+                    }, "pill" + (c === "All" ? " on" : "")))
+                );
+                const countLbl = el("span", "mono small mute", "");
+                const list = grid([]);
+
+                const showMenu = async r => {
+                    const items = await api(`restaurants/${r.id}/menu`);
+                    countLbl.textContent = `${items.length} safe dishes`;
+                    box.querySelector("#menuSlot").replaceChildren(
+                        el("div", "card", el("div", "row",
+                            el("div", "", el("h2", "disp", r.name), el("div", "mute small mono", `${r.cuisine} · ★ ${r.rating} · ${r.eta}m ETA · ${r.km} km`)),
+                            btn("← Back", draw, "btn-sm")
+                        )),
+                        el("div", "", grid(items.map(x => dishCard(x))))
+                    );
+                    box.querySelector("#restSlot").hidden = true;
+                    box.querySelector("#menuSlot").hidden = false;
+                };
+
+                const draw = () => {
+                    box.querySelector("#restSlot").hidden = false;
+                    box.querySelector("#menuSlot").hidden = true;
+                    const t = q.value.trim().toLowerCase();
+                    const rows = all.filter(r =>
+                        (closed.checked || r.open) &&
+                        (cuisine === "All" || r.cuisine === cuisine) &&
+                        (!max.value || r.from <= +max.value) &&
+                        (r.name + " " + r.cuisine + " " + (r.dishes || []).join(" ")).toLowerCase().includes(t)
+                    );
+                    if (sort.value === "Fastest") rows.sort((a, b) => a.eta - b.eta);
+                    else if (sort.value === "Cheapest") rows.sort((a, b) => a.from - b.from);
+                    else rows.sort((a, b) => b.rating - a.rating);
+
+                    countLbl.textContent = `${rows.length} kitchens`;
+                    list.replaceChildren(...rows.map(r =>
+                        el("div", "rest-card" + (r.open ? "" : " closed"),
+                            artBox(r.cuisine, {
+                                tl: [el("span", "sticker s-mango", "★ " + r.rating)],
+                                tr: [el("span", "sticker " + (r.open ? "s-paper" : "s-dark"), r.open ? `${r.eta}m` : "CLOSED")],
+                            }),
+                            el("div", "card-body",
+                                el("b", "", r.name),
+                                el("div", "mute small mono", `${r.cuisine} · ${r.km} km · from ₹${r.from}`),
+                                el("div", "mute small", (r.dishes || []).slice(0, 3).join(" · ")),
+                                el("div", "dish-foot",
+                                    el("span", "sticker s-mint", `${(r.dishes || []).length} safe`),
+                                    r.open ? btn("Menu →", () => showMenu(r), "btn-primary btn-sm") : el("span", "sticker s-dark", "Closed")
+                                )
+                            )
+                        )
+                    ));
+                    if (!rows.length) {
+                        list.replaceChildren(el("div", "card",
+                            el("b", "", "No safe matches here"),
+                            el("div", "mute small", "That craving might be blocked by your diet or allergy rules."),
+                            el("div", "", btn(`🔁 Try SafeSwap for "${q.value.trim() || "this"}" →`, () => view("safeswap", q.value.trim()), "btn-primary btn-sm"))
+                        ));
+                    }
+                };
+
+                [q, max, sort, closed].forEach(x => x.oninput = draw);
+                box.append(
+                    el("div", "page-hero",
+                        el("h1", "", "Explore " + me.city),
+                        el("p", "", `Only ${me.diet}-safe dishes${me.allergens.length ? " without " + me.allergens.join(", ") : ""} show up here.`)
+                    ),
+                    el("div", "filter-bar", q, max, sort),
+                    el("div", "toolbar-row", chips, el("div", "", el("label", "toggle-label mute small", closed, " Show closed  "), countLbl)),
+                    el("div", "", Object.assign(el("div", ""), { id: "restSlot" }), Object.assign(el("div", ""), { id: "menuSlot", hidden: true }))
+                );
+                box.querySelector("#restSlot").append(list);
+                draw();
+            },
+
+            async safeswap(box, initialQuery = "") {
+                const q = el("input", "");
+                q.placeholder = "Try a risky craving: peanut, paneer, chicken, prawn, noodles…";
+                q.value = initialQuery || "";
+                const out = el("div", "swap-grid");
+                const stats = el("span", "mono small mute", "");
+                const cardSlot = el("div", "");
+
+                const runSwap = async (term = q.value) => {
+                    q.value = term;
+                    const d = await api("safeswap?query=" + encodeURIComponent(term.trim()));
+                    stats.textContent = `${d.total_blocked_in_city} blocked · ${d.total_safe_open} safe open`;
+                    if (!d.pairs.length) {
+                        out.replaceChildren(el("div", "card",
+                            el("b", "", term ? `No blocked dish matched "${term}"` : "No blocked dishes found!"),
+                            el("div", "mute small", "Try another dish name — or jump to Explore for safe picks.")
+                        ));
+                        return;
+                    }
+                    out.replaceChildren(...d.pairs.map(p => {
+                        const b = p.blocked, s = p.swap;
+                        return el("div", "swap-pair",
+                            el("div", "swap-blocked",
+                                el("div", "row", el("span", "sticker s-chili", "❌ BLOCKED"), el("span", "mono small mute", `₹${b.price}`)),
+                                el("div", "card-title-row", vegMark(b.veg_type), el("b", "", b.name)),
+                                el("div", "mute small", `${b.restaurant} · ${b.cuisine}`),
+                                el("div", "swap-reason", "🛡️ " + b.reason),
+                                el("div", "mute small", "Intercepted in server code before reaching cart or LLM.")
+                            ),
+                            el("div", "swap-arrow", "→"),
+                            s ? el("div", "swap-safe",
+                                el("div", "row", el("span", "sticker s-mint", `✅ ${p.match_score}% MATCH`), el("span", "mono small", `${s.eta_minutes}m · ★ ${s.rating}`)),
+                                el("div", "card-title-row", vegMark(s.veg_type), el("b", "", s.name)),
+                                el("div", "mute small", s.restaurant),
+                                el("div", "shield-tags", ...p.match_reasons.map(r => el("span", "sticker s-paper", r))),
+                                el("div", "dish-foot",
+                                    el("span", "price", `₹${s.price}`),
+                                    btn("🔁 Swap & Add", async bt => {
+                                        bt.disabled = true;
+                                        try {
+                                            showCart(await api("cart", "PUT", { dish_id: s.dish_id, quantity: 1 }));
+                                            SFX.swap();
+                                            toast(`Swapped to ${s.name}!`, "ok");
+                                        } finally { bt.disabled = false; }
+                                    }, "btn-safe btn-sm")
+                                )
+                            ) : el("div", "swap-safe", el("b", "", "No open substitute right now"))
+                        );
+                    }));
+                };
+
+                const inputWrap = el("div", "", q);
+                inputWrap.style.flex = "1";
+                box.append(
+                    el("div", "page-hero",
+                        el("h1", "", "SafeSwap"),
+                        el("p", "", "Turn blocked cravings into instant safe twins — plus a Kitchen Safety Card in 5 Indian languages.")
+                    ),
+                    el("div", "card",
+                        el("div", "row", inputWrap, btn("Find safe twin →", () => runSwap(), "btn-primary")),
+                        el("div", "toolbar-row",
+                            el("div", "chip-rail", ...["peanut", "paneer", "chicken", "prawn", "dosa", "noodles"].map(w => btn(w, () => runSwap(w), "pill"))),
+                            stats
+                        )
+                    ),
+                    out,
+                    cardSlot
+                );
+                q.onkeydown = e => { if (e.key === "Enter") runSwap(); };
+                await runSwap(initialQuery || "");
+                cardSlot.replaceChildren(await buildKitchenCard());
+            },
+
+            async week(box) {
+                const money = el("input", ""); money.type = "number"; money.min = 300; money.max = 10000; money.step = 100; money.value = 1500;
+                money.style.maxWidth = "140px";
+                const out = el("div", ""); let n = 0;
+
+                const make = async () => {
+                    const p = await api(`plan?budget=${+money.value || 1500}&shuffle=${n++}`);
+                    out.replaceChildren(
+                        el("div", "kpi-row",
+                            el("div", "kpi", el("span", "", "Dinners"), el("b", "", `${p.meals.length}/${p.days}`)),
+                            el("div", "kpi", el("span", "", "Spent"), el("b", "", `₹${p.total}`)),
+                            el("div", "kpi mint", el("span", "", "Saved"), el("b", "", `₹${p.left}`))
+                        ),
+                        grid(p.meals.map((x, i) => dishCard(x, "DAY " + (i + 1))))
+                    );
+                };
+
+                box.append(
+                    el("div", "page-hero mint", el("h1", "", "Week Autopilot"), el("p", "", "One weekly budget. Seven safe, non-repeating dinners. Tap shuffle for a fresh lineup.")),
+                    el("div", "card", el("div", "row",
+                        el("div", "", el("b", "", "Weekly budget (₹)"), el("div", "mute small", "Quick presets or custom amount")),
+                        el("div", "", ...[1000, 1500, 2500].map(v => btn("₹" + v, () => { money.value = v; make(); }, "pill")), money, btn("Plan week", make, "btn-primary"), btn("↻ Shuffle", make, "btn-sm"))
+                    )),
+                    out
+                );
+                await make();
+            },
+
+            async orders(box) {
+                const list = await api("orders");
+                const spent = list.filter(o => o.status !== "CANCELLED").reduce((s, o) => s + o.total, 0);
+                const active = list.filter(o => !["DELIVERED", "CANCELLED"].includes(o.status)).length;
+                box.append(
+                    el("div", "page-hero dark", el("h1", "", "Your Orders"), el("p", "", "Tap any order to watch the real-time scooter clock & Kitchen Safety Card.")),
+                    el("div", "kpi-row",
+                        el("div", "kpi", el("span", "", "Orders"), el("b", "", String(list.length))),
+                        el("div", "kpi", el("span", "", "Active"), el("b", "", String(active))),
+                        el("div", "kpi mint", el("span", "", "Spent"), el("b", "", `₹${spent}`))
+                    ),
+                    ...(list.length ? list.map(o =>
+                        Object.assign(
+                            el("div", "order-card",
+                                el("div", "order-meta",
+                                    el("div", "order-meta-top",
+                                        el("b", "mono", `#${o.id}`),
+                                        el("span", "sticker " + (o.status === "CANCELLED" ? "s-chili" : o.status === "DELIVERED" ? "s-mint" : "s-mango"), o.status.replaceAll("_", " "))
+                                    ),
+                                    el("div", "mute small", (o.items || []).join(", ")),
+                                    el("div", "mute small mono", new Date(o.at * 1000).toLocaleString())
+                                ),
+                                el("div", "order-right",
+                                    el("b", "mono", `₹${o.total}`),
+                                    btn("Watch →", () => openOrder(o.id), "btn-primary btn-sm"),
+                                    ...["PLACED", "ACCEPTED"].includes(o.status) ? [btn("Cancel", async () => {
+                                        const ok = await showModal({ title: `Cancel #${o.id}?`, confirmText: "Cancel order", confirmClass: "btn-danger" });
+                                        if (!ok) return;
+                                        await api(`orders/${o.id}/cancel`, "POST");
+                                        toast("Order cancelled", "ok"); view("orders");
+                                    }, "btn-danger btn-sm")] : []
+                                )
+                            ),
+                            { onclick: () => openOrder(o.id).catch(fail) }
+                        )
+                    ) : [el("div", "card", el("b", "", "No orders yet"), el("div", "mute small", "Chat with Genie to fire your first order."))])
+                );
+            },
+
+            async profile(box) {
+                const p = await api("profile");
+                let diet = p.diet;
+                const chosen = new Set(p.allergens || []);
+                const address = el("input", ""); address.value = p.address || ""; address.placeholder = "Flat, street, landmark";
+                const city = el("select", ""); CITIES.forEach(c => city.append(el("option", "", c))); city.value = p.city;
+                const budget = el("input", ""), shown = el("div", "budget-display", "₹" + p.budget);
+                budget.type = "range"; budget.min = 100; budget.max = 5000; budget.step = 50; budget.value = p.budget;
+                budget.oninput = () => shown.textContent = "₹" + budget.value;
+
+                const dietGroup = el("div", "chip-group");
+                DIETS.forEach(([k, label]) => {
+                    dietGroup.append(btn(label, () => {
+                        diet = k;
+                        [...dietGroup.children].forEach((c, i) => c.classList.toggle("safe-on", DIETS[i][0] === diet));
+                    }, "pill" + (k === diet ? " safe-on" : "")));
+                });
+                const algGroup = el("div", "chip-group");
+                ALLERGENS.forEach(a => {
+                    const b = btn(a.replace("_", " "), () => {
+                        chosen.has(a) ? chosen.delete(a) : chosen.add(a);
+                        b.classList.toggle("danger-on", chosen.has(a));
+                    }, "pill" + (chosen.has(a) ? " danger-on" : ""));
+                    algGroup.append(b);
+                });
+
+                box.append(
+                    el("div", "page-hero",
+                        el("div", "profile-hero-inner",
+                            el("div", "avatar-lg", (p.email || "G")[0].toUpperCase()),
+                            el("div", "", el("h1", "", p.email ? p.email.split("@")[0] : "Guest diner"), el("p", "", p.email || "Guest session · safe & isolated"))
+                        )
+                    ),
+                    el("div", "split",
+                        el("div", "card", el("h3", "disp", "DIET"), el("p", "mute small", "Enforced on every endpoint & AI tool."), dietGroup),
+                        el("div", "card", el("h3", "disp", "ALLERGIES"), el("p", "mute small", "Blocked dishes can never enter your cart."), algGroup),
+                        el("div", "card", el("h3", "disp", "DROP SPOT"), el("div", "field", el("label", "", "Address"), address), el("div", "field", el("label", "", "City"), city)),
+                        el("div", "card", el("h3", "disp", "BUDGET"), shown, budget, el("div", "row mute small mono", el("span", "", "₹100"), el("span", "", "₹5000")))
+                    ),
+                    el("div", "card", el("div", "row",
+                        el("span", "mute small", "Saving clears your cart so old items never violate new rules."),
+                        btn("Save profile →", async b => {
+                            b.disabled = true;
+                            try {
+                                await api("profile", "PUT", { address: address.value, diet, city: city.value, budget: +budget.value, allergens: [...chosen] });
+                                await shield(); showCart(await api("cart"));
+                                SFX.swap(); toast("Shield updated!", "ok");
+                            } finally { b.disabled = false; }
+                        }, "btn-safe")
+                    ))
+                );
+            },
+
+            async mcp(box) {
+                const endpoint = location.origin + "/mcp";
+                const snippet = JSON.stringify({ mcpServers: { "twiggy-genie": { url: endpoint, headers: { Authorization: "Bearer " + token } } } }, null, 2);
+                let revealed = false;
+                const tokView = el("div", "code-box", token.slice(0, 12) + "••••••••••••••••••••" + token.slice(-6));
+                box.append(
+                    el("div", "page-hero dark", el("h1", "", "Connect AI"), el("p", "", "Order through Twiggy right inside Claude Desktop, Cursor, or MCP Inspector using your personal safety shield.")),
+                    el("div", "card", el("b", "", "Streamable HTTP endpoint"), el("div", "code-box", endpoint), btn("Copy URL", async () => { await navigator.clipboard.writeText(endpoint); toast("Endpoint copied", "ok"); }, "btn-sm")),
+                    el("div", "card", el("b", "", "Bearer token"), tokView, el("div", "", btn("Reveal", b => { revealed = !revealed; tokView.textContent = revealed ? token : token.slice(0, 12) + "••••••••••••••••••••" + token.slice(-6); b.textContent = revealed ? "Hide" : "Reveal"; }, "btn-sm"), btn("Copy token", async () => { await navigator.clipboard.writeText(token); toast("Token copied", "ok"); }, "btn-primary btn-sm"))),
+                    el("div", "card", el("b", "", "JSON config snippet"), el("div", "code-box", snippet), btn("Copy config", async () => { await navigator.clipboard.writeText(snippet); toast("JSON copied", "ok"); }, "btn-sm"))
+                );
+            }
+        };
+
+        async function view(v, arg) {
+            if (v) document.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+            if (v !== "") stopTrackTimers();
+            $("genie").hidden = v !== "genie";
+            $("page").hidden = v === "genie";
+            const box = el("div", "");
+            $("page").replaceChildren(box);
+            if (pages[v]) await pages[v](box, arg);
+            if (v !== "genie") window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function shield() {
+            const p = await api("profile");
+            meProfile = p;
+            const name = p.email ? p.email.split("@")[0] : "Guest";
+            $("navAvatar").textContent = name[0].toUpperCase();
+            $("navName").textContent = name;
+            $("navCity").textContent = p.city;
+            $("chatMeta").textContent = `${p.city} · guardrails live`;
+            $("chatDietBadge").textContent = p.diet.toUpperCase();
+            $("shield").replaceChildren(el("div", "shield-tags",
+                el("span", "sticker s-mint", p.diet),
+                el("span", "sticker s-paper", p.city),
+                el("span", "sticker s-mango", "₹" + p.budget),
+                ...(p.allergens.length ? p.allergens.map(a => el("span", "sticker s-chili", "NO " + a.replace("_", " "))) : [el("span", "sticker s-dark", "No allergies")])
+            ));
+        }
+
+        async function start() {
+            await shield();
+            $("entry").hidden = true;
+            $("app").hidden = false;
+            $("log").replaceChildren();
+            say(greeting(), "bot");
+            await view("genie");
+            showCart(await api("cart"));
+        }
+
+        function setAuthTab(mode) {
+            authMode = mode; $("error").textContent = "";
+            document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === mode));
+            $("authFieldsCreds").hidden = mode === "eval/token";
+            $("authFieldsProfile").hidden = mode === "login";
+            $("addressWrap").hidden = mode !== "signup";
+            $("pwHint").hidden = mode !== "signup";
+            $("authSubmit").textContent = mode === "signup" ? "Let's eat →" : mode === "login" ? "Log in →" : "Jump in as guest →";
+        }
+        document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setAuthTab(b.dataset.tab));
+        $("jumpAuth").onclick = () => { setAuthTab("login"); $("auth").scrollIntoView({ behavior: "smooth", block: "center" }); $("email").focus(); };
+
+        $("authSubmit").onclick = async () => {
+            const b = $("authSubmit"); $("error").textContent = ""; b.disabled = true;
+            try {
+                const allergens = $("allergens").value.split(",").map(s => s.trim()).filter(Boolean);
+                const payload = authMode === "login"
+                    ? { email: $("email").value, password: $("password").value }
+                    : authMode === "eval/token"
+                        ? { diet: $("diet").value, city: $("city").value, budget: +$("budget").value || 500, allergens }
+                        : { email: $("email").value, password: $("password").value, address: $("address").value, diet: $("diet").value, city: $("city").value, budget: +$("budget").value || 500, allergens };
+                token = (await api(authMode, "POST", payload)).token;
+                sessionStorage.token = token;
+                SFX.pop();
+                await start();
+            } catch (e) { fail(e); } finally { b.disabled = false; }
+        };
+
+        const paintSfx = () => { $("sfxBtn").textContent = SFX.isMuted() ? "🔇" : "🔊"; };
+        paintSfx();
+        $("sfxBtn").onclick = () => { SFX.toggle(); paintSfx(); };
+
+        document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => view(b.dataset.v).catch(fail));
+        document.querySelectorAll(".chip").forEach(b => b.onclick = () => send(b.textContent));
+        $("send").onclick = () => send($("text").value);
+        $("text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("text").value); } };
+        $("clearChat").onclick = () => { $("log").replaceChildren(); say(greeting(), "bot"); };
+        $("usual").onclick = () => api("usual").then(l => {
+            if (!l.length) return say("No past safe orders yet — order once and I'll remember your usual!", "bot");
+            say("Your usual, still safe & ready:", "bot");
+            $("log").append(el("div", "chat-dishes", ...l.map(x => dishCard(x))));
+            chatScroll();
+        }).catch(fail);
+        $("out").onclick = () => { sessionStorage.clear(); location.reload(); };
+
+        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Speech) $("mic").hidden = true;
+        else {
+            let rec = null;
+            $("mic").onclick = () => {
+                if (rec) { rec.stop(); return; }
+                rec = new Speech(); rec.lang = "en-IN";
+                $("mic").classList.add("listening");
+                rec.onresult = e => send(e.results[0][0].transcript);
+                rec.onerror = () => toast("Mic didn't catch that", "err");
+                rec.onend = () => { $("mic").classList.remove("listening"); rec = null; };
+                rec.start();
+            };
+        }
+
+        if (token) start().catch(() => { token = ""; sessionStorage.clear(); });
     </script>
 </body>
 
