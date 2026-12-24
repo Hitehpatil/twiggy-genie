@@ -22,10 +22,8 @@ Set `LLM_API_KEY` in `.env` for chat (and optional `FALLBACK_API_KEY` for Groq f
 > If you run on a different port, set `MCP_URL=http://127.0.0.1:<port>/mcp` in `.env` so Genie connects to the same server.
 
 ## Test login
-- Email: `ADD-DEMO-EMAIL`
-- Password: `ADD-DEMO-PASSWORD`
-
-Or switch to the **Guest** tab on the login card.
+- switch to the **Guest** tab on the login card.
+- OR you can login through your mail id .
 
 ## Get an MCP test token
     POST /api/eval/token
@@ -81,6 +79,8 @@ How to read it:
 - Searches such as cuisine `"Indian"` or query `"jain"` returned nothing although matching food existed, because search compared the whole phrase. Search now matches word by word, ignores diet words, and allows partial cuisine names. The eval script was also changed to check dataset availability and reject substitute dishes.
 - Ordinary requests like `"No paneer today"` or `"coffee without cream"` were adding a permanent `dairy` allergy and clearing the cart after expanding `ALIASES`. Casual avoidance now only triggers on core allergen terms, while explicit allergy statements (`"allergy of shengdana"`, `"allergic to paneer"`) still accept all aliases, and negated phrases (`"not allergic to peanuts"`) are ignored.
 - Falling back from Groq to Gemini on a multi-turn tool call caused a `400` (`missing thought_signature`). `llm()` now skips Gemini and stays on the fallback provider whenever a prior tool call lacks a `thought_signature`.
+
+
 
 ## AI usage log
 | Date | Tool | Used for | My part |
